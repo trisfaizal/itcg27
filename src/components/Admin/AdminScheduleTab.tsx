@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { formatTimeSlot, categoryAccent, formatCategoryLabel, matchCategoryOption, NEUTRAL_BADGE, MISSING_BADGE } from '@/lib/schedule';
 import {
   Calendar,
   Clock,
@@ -64,6 +65,7 @@ export default function AdminScheduleTab() {
     speakerName: '',
     speakerRole: '',
     timeSlot: '',
+    category: '',
     status: 'TBA',
     stage: '',
   });
@@ -142,6 +144,7 @@ export default function AdminScheduleTab() {
       speakerName: session.speakerName || '',
       speakerRole: session.speakerRole || '',
       timeSlot: session.timeSlot || '',
+      category: matchCategoryOption(session.category),
       status: session.status || 'TBA',
       stage: session.stage || '',
     });
@@ -292,6 +295,10 @@ export default function AdminScheduleTab() {
 
     if (!formData.title.trim()) {
       showNotification('error', 'Judul sesi presentasi tidak boleh kosong.');
+      return;
+    }
+    if (!formData.category) {
+      showNotification('error', 'Pilih kategori sesi yang valid sebelum menyimpan.');
       return;
     }
 
@@ -559,22 +566,28 @@ export default function AdminScheduleTab() {
                   <div className="space-y-2 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       {/* Time Badge */}
-                      <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 text-xs font-mono font-bold bg-itcg-navy text-white rounded">
+                      <span className="inline-flex items-center space-x-1.5 px-3 py-1 text-xs font-mono font-bold whitespace-nowrap bg-itcg-navy text-white rounded">
                         <Clock className="w-3 h-3 text-itcg-blue-light" />
-                        <span>{item.timeSlot}</span>
+                        <span>{formatTimeSlot(item.timeSlot)}</span>
                       </span>
 
                       {/* Category Badge */}
-                      <span
-                        className={`text-[10px] font-heading font-extrabold uppercase px-2 py-0.5 rounded ${
-                          isPlatinum
-                            ? 'bg-itcg-blue text-white'
-                            : 'bg-[#E6E9F2] text-itcg-navy'
-                        }`}
-                      >
-                        {item.category.replace('_', ' ')}
-                      </span>
-
+                      {item.category && item.category.trim() ? (
+                        <span
+                          className={`text-[10px] font-heading font-extrabold uppercase px-2 py-0.5 rounded ${
+                            categoryAccent(item.category) ||
+                            (isPlatinum
+                              ? 'bg-itcg-blue text-white'
+                              : NEUTRAL_BADGE)
+                          }`}
+                        >
+                          {formatCategoryLabel(item.category)}
+                        </span>
+                      ) : (
+                        <span className={`text-[10px] font-heading font-extrabold uppercase px-2 py-0.5 rounded ${MISSING_BADGE}`}>
+                          BELUM ADA KATEGORI
+                        </span>
+                      )}
                       {/* Status Badge */}
                       <button
                         onClick={() => handleQuickStatusToggle(item)}
@@ -729,6 +742,28 @@ export default function AdminScheduleTab() {
                 </div>
               </div>
 
+              {/* Kategori Sesi */}
+              <div>
+                <label className="block text-xs font-heading font-bold text-itcg-navy mb-1">
+                  Kategori Sesi
+                </label>
+                <select
+                  name="category"
+                  value={formData.category}
+                  required
+                  onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value }))}
+                  className="w-full px-3 py-2 text-xs font-heading font-bold border border-slate-300 rounded-lg focus:outline-none focus:border-itcg-blue"
+                >
+                  <option value="" disabled>-- Pilih kategori sesi --</option>
+                  <option value="PLATINUM PARTNER">PLATINUM PARTNER (Keynote 40 Min)</option>
+                  <option value="KEYNOTE SPEECH">KEYNOTE SPEECH</option>
+                  <option value="PANEL DISCUSSION">PANEL DISCUSSION / EXECUTIVE PANEL</option>
+                    <option value="OPENING">OPENING CEREMONY</option>
+                    <option value="NETWORKING">NETWORKING &amp; ISOMA</option>
+                    <option value="EXHIBITION">EXHIBITION &amp; BOOTH TOUR</option>
+                    <option value="CLOSING">CLOSING CEREMONY</option>
+                </select>
+              </div>
               {/* Row 2: Title */}
               <div>
                 <label className="block text-xs font-heading font-bold text-itcg-navy mb-1">
@@ -976,6 +1011,8 @@ export default function AdminScheduleTab() {
                     <option value="PANEL DISCUSSION">PANEL DISCUSSION / EXECUTIVE PANEL</option>
                     <option value="OPENING">OPENING CEREMONY</option>
                     <option value="NETWORKING">NETWORKING &amp; ISOMA</option>
+                    <option value="EXHIBITION">EXHIBITION &amp; BOOTH TOUR</option>
+                    <option value="CLOSING">CLOSING CEREMONY</option>
                   </select>
                 </div>
 
