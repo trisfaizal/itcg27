@@ -71,7 +71,9 @@ export default function SponsorGrid({
       {tiers.map((tier) => {
         const meta = getTierMeta(tier.name);
         const effectiveQuota = Math.max(tier.targetQuota, tier.confirmedCount);
-        const openSlotsCount = showOpenSlots ? Math.max(1, effectiveQuota - tier.confirmedCount) : 0;
+        const isClosed = tier.confirmedCount >= tier.targetQuota;
+        const openSlotsCount = showOpenSlots && !isClosed ? Math.max(1, effectiveQuota - tier.confirmedCount) : 0;
+        const closedLabel = `${meta.title.split(' ')[0]} Closed`;
 
         return (
           <div key={tier.name} className="relative">
@@ -106,6 +108,11 @@ export default function SponsorGrid({
                       {tier.confirmedCount} / {effectiveQuota} Slots
                     </span>
                   </>
+                ) : isClosed ? (
+                  <span className="inline-flex items-center px-3 py-1 rounded-md text-xs font-heading font-semibold bg-rose-50 text-rose-700 border border-rose-200 shadow-xs">
+                    <span className="w-2 h-2 rounded-full bg-rose-500 mr-2" />
+                    {closedLabel}
+                  </span>
                 ) : (
                   <span className="inline-flex items-center px-3 py-1 rounded-md text-xs font-heading font-semibold bg-itcg-blue-light text-itcg-blue border border-itcg-blue/30 shadow-xs">
                     <span className="w-2 h-2 rounded-full bg-itcg-blue mr-2 animate-pulse" />
