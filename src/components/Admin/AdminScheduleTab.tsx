@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import SpeakerPhotoField, { uploadSpeakerPhoto } from './SpeakerPhotoField';
+import SpeakerPhotoField, { uploadSpeakerPhoto, discardUploadedSpeakerPhoto } from './SpeakerPhotoField';
 import { formatTimeSlot, categoryAccent, formatCategoryLabel, matchCategoryOption, NEUTRAL_BADGE, MISSING_BADGE } from '@/lib/schedule';
 import {
   Calendar,
@@ -263,8 +263,10 @@ export default function AdminScheduleTab() {
     }
 
     setSubmitting(true);
+    let photoUrl = '';
+    let saved = false;
     try {
-      const photoUrl = newPhotoFile ? await uploadSpeakerPhoto(newPhotoFile) : '';
+      photoUrl = newPhotoFile ? await uploadSpeakerPhoto(newPhotoFile) : '';
       const res = await fetch('/api/schedule', {
         method: 'POST',
         headers: {
@@ -283,6 +285,7 @@ export default function AdminScheduleTab() {
         throw new Error(errData.error || 'Gagal menambahkan sesi.');
       }
 
+      saved = true;
       const created = await res.json();
       setSessions((prev) => [...prev, created].sort((a, b) => {
         if (a.day !== b.day) return a.day.localeCompare(b.day);
@@ -292,6 +295,7 @@ export default function AdminScheduleTab() {
       closeAddModal();
       showNotification('success', `Sesi baru "${created.title}" berhasil ditambahkan ke jadwal.`);
     } catch (err: any) {
+      if (!saved) await discardUploadedSpeakerPhoto(photoUrl);
       console.error('Error adding session:', err);
       showNotification('error', err.message || 'Gagal menambahkan sesi jadwal.');
     } finally {
@@ -314,8 +318,9 @@ export default function AdminScheduleTab() {
     }
 
     setSubmitting(true);
+    let photoUrl: string | undefined;
+    let saved = false;
     try {
-      let photoUrl: string | undefined;
       if (editPhotoFile) photoUrl = await uploadSpeakerPhoto(editPhotoFile);
       else if (editPhotoRemoved) photoUrl = '';
       const res = await fetch(`/api/schedule/${editingSession.id}`, {
@@ -331,6 +336,7 @@ export default function AdminScheduleTab() {
         throw new Error(errData.error || 'Gagal menyimpan perubahan.');
       }
 
+      saved = true;
       const updated = await res.json();
       setSessions((prev) =>
         prev.map((s) => (s.id === updated.id ? { ...s, ...updated } : s))
@@ -339,6 +345,7 @@ export default function AdminScheduleTab() {
       closeModal();
       showNotification('success', `Sesi "${formData.title}" berhasil diperbarui.`);
     } catch (err: any) {
+      if (!saved && editPhotoFile) await discardUploadedSpeakerPhoto(photoUrl);
       console.error('Error updating session:', err);
       showNotification('error', err.message || 'Gagal menyimpan sesi jadwal.');
     } finally {

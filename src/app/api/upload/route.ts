@@ -2,11 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { isUserAuthenticated } from '@/lib/auth';
 import fs from 'fs';
 import path from 'path';
+import sharp from 'sharp';
+import { removeSpeakerPhotoFileIfUnused } from '@/lib/speakerPhoto';
 
 const ALLOWED_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.webp', '.svg'];
 const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB
 const SPEAKER_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.webp'];
 const SPEAKER_MAX_FILE_SIZE = 3 * 1024 * 1024; // 3MB
+const SPEAKER_MAX_DIMENSION = 1200;
+const SPEAKER_WEBP_QUALITY = 82;
 
 // Verify real file content (magic bytes), not just the client-provided name.
 function detectImageType(b: Buffer): 'jpeg' | 'png' | 'webp' | null {
@@ -67,10 +71,24 @@ export async function POST(req: NextRequest) {
 
     // Sanitize filename
     const sanitizedName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
-    const filename = `${Date.now()}-${sanitizedName}`;
+    let filename = `${Date.now()}-${sanitizedName}`;
+    let output: Buffer = buffer;
+    if (isSpeaker) {
+      // Compress to WebP (max 1200px on the longest side, aspect ratio kept, EXIF orientation applied).
+      // Only the compressed result is stored; the original upload is never written to disk.
+      try {
+        output = await sharp(buffer)
+          .rotate()
+          .resize({ width: SPEAKER_MAX_DIMENSION, height: SPEAKER_MAX_DIMENSION, fit: 'inside', withoutEnlargement: true })
+          .webp({ quality: SPEAKER_WEBP_QUALITY })
+          .toBuffer();
+      } catch {
+        return NextResponse.json({ error: 'Gambar tidak dapat diproses. Gunakan file JPEG, PNG, atau WebP yang valid.' }, { status: 400 });
+      }
+      filename = `${Date.now()}-${path.basename(sanitizedName, path.extname(sanitizedName)) || 'speaker'}.webp`;
+    }
     const filePath = path.join(uploadsDir, filename);
-
-    fs.writeFileSync(filePath, buffer);
+    fs.writeFileSync(filePath, output);
     try {
       fs.chmodSync(filePath, 0o666);
     } catch {
@@ -90,5 +108,23 @@ export async function POST(req: NextRequest) {
       { error: 'Gagal mengunggah file' },
       { status: 500 }
     );
+  }
+}
+
+/** Discard a speaker photo that was uploaded but never attached to a session (only if unused). */
+export async function DELETE(req: NextRequest) {
+  try {
+    if (!(await isUserAuthenticated())) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    const { url } = await req.json().catch(() => ({ url: null }));
+    if (typeof url !== 'string') {
+      return NextResponse.json({ error: 'URL foto tidak valid' }, { status: 400 });
+    }
+    await removeSpeakerPhotoFileIfUnused(url);
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error('Error in upload cleanup API:', error);
+    return NextResponse.json({ error: 'Gagal membersihkan file' }, { status: 500 });
   }
 }

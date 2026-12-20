@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { isUserAuthenticated } from '@/lib/auth';
-import { normalizeSpeakerPhotoUrl, removeSpeakerPhotoFile } from '@/lib/speakerPhoto';
+import { normalizeSpeakerPhotoUrl, removeSpeakerPhotoFileIfUnused } from '@/lib/speakerPhoto';
 
 export const dynamic = 'force-dynamic';
 
@@ -94,7 +94,7 @@ async function updateSession(
     });
     // Remove the replaced/removed file only after the DB update succeeded
     if (existing?.speakerPhotoUrl && existing.speakerPhotoUrl !== newPhoto) {
-      removeSpeakerPhotoFile(existing.speakerPhotoUrl);
+      await removeSpeakerPhotoFileIfUnused(existing.speakerPhotoUrl, id);
     }
     return NextResponse.json(updated);
   } catch (error) {
@@ -135,7 +135,7 @@ export async function DELETE(
       where: { id },
     });
 
-    removeSpeakerPhotoFile(existingPhoto?.speakerPhotoUrl);
+    await removeSpeakerPhotoFileIfUnused(existingPhoto?.speakerPhotoUrl, id);
 
     return NextResponse.json({ success: true, message: 'Sesi jadwal berhasil dihapus' });
   } catch (error) {

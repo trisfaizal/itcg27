@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { prisma } from '@/lib/prisma';
 
 const PREFIX = '/uploads/speakers/';
 
@@ -24,4 +25,22 @@ export function removeSpeakerPhotoFile(url?: string | null) {
   } catch {
     // best effort
   }
+}
+
+/**
+ * Delete a speaker photo only when no other session still references it.
+ * `excludeSessionId` is the session being updated/deleted (its own reference does not count).
+ */
+export async function removeSpeakerPhotoFileIfUnused(url?: string | null, excludeSessionId?: string) {
+  if (!url || !url.startsWith(PREFIX) || url.includes('..')) return;
+  try {
+    const inUse = await prisma.scheduleSession.count({
+      where: { speakerPhotoUrl: url, ...(excludeSessionId ? { id: { not: excludeSessionId } } : {}) },
+    });
+    if (inUse > 0) return;
+  } catch {
+    // If usage cannot be verified, keep the file rather than risk deleting one that is in use
+    return;
+  }
+  removeSpeakerPhotoFile(url);
 }

@@ -29,6 +29,19 @@ export async function uploadSpeakerPhoto(file: File): Promise<string> {
   return data.url as string;
 }
 
+/** Best-effort cleanup of a photo that was uploaded but whose session save failed. */
+export async function discardUploadedSpeakerPhoto(url?: string | null) {
+  if (!url) return;
+  try {
+    await fetch('/api/upload', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url }),
+    });
+  } catch {
+    // ignore
+  }
+}
 interface Props {
   /** Photo already saved for this speaker ('' / null when none). */
   savedUrl?: string | null;
