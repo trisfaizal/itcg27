@@ -84,7 +84,7 @@ export default async function HomePage() {
               <SectionHeading
                 eyebrow="Sponsors & Partners"
                 title="The technology ecosystem behind ITCG."
-                lead="Technology providers delivering industrial AI, enterprise IoT and cybersecurity solutions to industrial estates across West Java."
+                lead="Penyedia teknologi yang menghadirkan solusi AI industri, IoT enterprise, dan keamanan siber bagi kawasan industri di seluruh Jawa Barat."
                 action={
                   <Link href={EVENT.sponsorshipPath} className="btn btn-primary">
                     Sponsorship packages <ArrowRight className="h-4 w-4" aria-hidden="true" />

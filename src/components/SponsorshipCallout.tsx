@@ -149,7 +149,7 @@ export default function SponsorshipCallout() {
                   </a>
 
                   <p className="text-[11px] text-[#E6E9F2]/70 text-center font-heading font-medium pt-1">
-                    Priority allocation based on confirmation date
+                    Alokasi prioritas berdasarkan tanggal konfirmasi
                   </p>
                 </div>
 

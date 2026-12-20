@@ -7,7 +7,7 @@ import { EVENT } from '@/lib/event';
 const details = [
   { icon: Calendar, label: 'Date', value: EVENT.dateLabel },
   { icon: MapPin, label: 'Address', value: 'Jl. Raya Soreang KM.17 No.10, Soreang, Kabupaten Bandung, Jawa Barat 40911' },
-  { icon: Users, label: 'Capacity', value: 'Grand ballroom for around 300 IT professionals' },
+  { icon: Users, label: 'Capacity', value: 'Grand ballroom untuk sekitar 300 profesional IT' },
 ];
 
 export default function VenueSection() {
@@ -18,7 +18,7 @@ export default function VenueSection() {
           <SectionHeading
             eyebrow="Venue"
             title={<>{EVENT.venue}.</>}
-            lead="A four-star hotel in Soreang, south of Bandung, with a pillar-free grand ballroom and integrated exhibition facilities."
+            lead="Hotel bintang empat di Soreang, Bandung bagian selatan, dengan grand ballroom bebas tiang dan fasilitas pameran terpadu."
           />
         </Reveal>
         <div className="mt-12 grid gap-6 lg:grid-cols-5">
@@ -43,7 +43,7 @@ export default function VenueSection() {
           <Reveal delay={120} className="lg:col-span-3">
             <div className="h-full min-h-[320px] overflow-hidden rounded-2xl border border-itcg-gray shadow-card">
               <iframe
-                title="Map of Sutan Raja Hotel and Convention Centre, Soreang"
+                title="Peta Sutan Raja Hotel and Convention Centre, Soreang"
                 src="https://maps.google.com/maps?q=Sutan+Raja+Hotel+and+Convention+Centre+Soreang+Bandung&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

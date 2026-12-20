@@ -3,16 +3,16 @@ import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 
 const photos = [
-  { f: 'stage-group-photo', alt: 'Participants and organisers posing together on stage at ITCG', cls: 'col-span-2 row-span-2', pos: 'object-center' },
-  { f: 'speaker-on-stage', alt: 'A speaker presenting tips on stage', cls: '', pos: 'object-center' },
-  { f: 'cisco-meraki-booth', alt: 'Attendees visiting the Cisco Meraki exhibition booth', cls: '', pos: 'object-center' },
-  { f: 'audience-roundtables', alt: 'Participants seated at round tables during a session', cls: 'col-span-2', pos: 'object-[50%_40%]' },
-  { f: 'outdoor-community-group', alt: 'Community group photo at the outdoor gathering', cls: 'col-span-2', pos: 'object-center' },
-  { f: 'technology-demo', alt: 'Attendees trying a technology demonstration', cls: '', pos: 'object-center' },
-  { f: 'huawei-booth-crowd', alt: 'Crowd at the Huawei partner booth', cls: '', pos: 'object-center' },
-  { f: 'outdoor-teamwork', alt: 'Participants working together in an outdoor team activity', cls: '', pos: 'object-center' },
-  { f: 'community-smiles', alt: 'Smiling community members at the outdoor gathering', cls: '', pos: 'object-center' },
-  { f: 'stage-celebration', alt: 'Winners celebrating on stage', cls: 'col-span-2', pos: 'object-center' },
+  { f: 'stage-group-photo', alt: 'Peserta dan panitia berfoto bersama di panggung ITCG', cls: 'col-span-2 row-span-2', pos: 'object-center' },
+  { f: 'speaker-on-stage', alt: 'Pembicara memaparkan materi di panggung', cls: '', pos: 'object-center' },
+  { f: 'cisco-meraki-booth', alt: 'Peserta mengunjungi booth pameran Cisco Meraki', cls: '', pos: 'object-center' },
+  { f: 'audience-roundtables', alt: 'Peserta duduk di meja bundar selama sesi berlangsung', cls: 'col-span-2', pos: 'object-[50%_40%]' },
+  { f: 'outdoor-community-group', alt: 'Foto bersama komunitas pada kegiatan di luar ruangan', cls: 'col-span-2', pos: 'object-center' },
+  { f: 'technology-demo', alt: 'Peserta mencoba demonstrasi teknologi', cls: '', pos: 'object-center' },
+  { f: 'huawei-booth-crowd', alt: 'Kerumunan peserta di booth mitra Huawei', cls: '', pos: 'object-center' },
+  { f: 'outdoor-teamwork', alt: 'Peserta bekerja sama dalam kegiatan tim di luar ruangan', cls: '', pos: 'object-center' },
+  { f: 'community-smiles', alt: 'Anggota komunitas tersenyum pada kegiatan di luar ruangan', cls: '', pos: 'object-center' },
+  { f: 'stage-celebration', alt: 'Para pemenang merayakan kemenangan di panggung', cls: 'col-span-2', pos: 'object-center' },
 ];
 
 export default function GallerySection() {
@@ -23,7 +23,7 @@ export default function GallerySection() {
           <SectionHeading
             eyebrow="Gallery"
             title="Moments from past gatherings."
-            lead="Official photography from IT Community Gathering 2024: speakers, audiences, exhibition floors, networking and outdoor community activities."
+            lead="Dokumentasi resmi IT Community Gathering 2024: pembicara, peserta, area pameran, networking, dan kegiatan komunitas di luar ruangan."
           />
         </Reveal>
         <div className="mt-12 grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] sm:gap-4 lg:auto-rows-[230px] lg:grid-cols-4">

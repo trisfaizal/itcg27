@@ -2,10 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
+import SpeakerPortrait from '@/components/SpeakerPortrait';
 import { formatCategoryLabel } from '@/lib/schedule';
 import type { ScheduleSessionItem } from '@/lib/data';
 
-const SPEAKER_CATEGORIES = ['KEYNOTE_SPEECH', 'PLATINUM_KEYNOTE', 'EXECUTIVE_PANEL', 'CLOSING', 'CLOSING_CEREMONY'];
+const SPEAKER_CATEGORIES = ['KEYNOTE_SPEECH', 'PLATINUM_KEYNOTE', 'EXECUTIVE_PANEL', 'PANEL_DISCUSSION', 'CLOSING', 'CLOSING_CEREMONY'];
+// Database values may use spaces or underscores (e.g. "KEYNOTE SPEECH")
+const normalizeCategory = (c?: string | null) => (c || '').trim().toUpperCase().replace(/[\s_]+/g, '_');
 const isPlaceholder = (n?: string | null) => !n || /to be announced|tba/i.test(n);
 
 function initials(name: string) {
@@ -21,9 +24,10 @@ function initials(name: string) {
 const ACCENTS = ['bg-itcg-navy', 'bg-itcg-blue', 'bg-itcg-red'];
 
 export default function SpeakersSection({ sessions }: { sessions: ScheduleSessionItem[] }) {
-  const relevant = sessions.filter((s) => SPEAKER_CATEGORIES.includes((s.category || '').toUpperCase()));
-  const named = relevant.filter((s) => !isPlaceholder(s.speakerName));
-  const tbaCount = relevant.filter((s) => isPlaceholder(s.speakerName)).length;
+  const relevant = sessions.filter((s) => SPEAKER_CATEGORIES.includes(normalizeCategory(s.category)));
+  // A session with an uploaded photo is shown even if the name is still a placeholder
+  const named = relevant.filter((s) => !isPlaceholder(s.speakerName) || !!s.speakerPhotoUrl);
+  const tbaCount = relevant.filter((s) => isPlaceholder(s.speakerName) && !s.speakerPhotoUrl).length;
 
   return (
     <section id="speakers" className="section section-tint">
@@ -32,7 +36,7 @@ export default function SpeakersSection({ sessions }: { sessions: ScheduleSessio
           <SectionHeading
             eyebrow="Speakers"
             title="Voices shaping smart industry."
-            lead="Keynote speakers, panelists and Platinum Technology Partners. The line-up updates as sessions are confirmed."
+            lead="Pembicara keynote, panelis, dan Platinum Technology Partner. Daftar pembicara diperbarui seiring sesi dikonfirmasi."
             action={
               <Link href="/#schedule" className="btn btn-outline">
                 See full schedule
@@ -48,28 +52,7 @@ export default function SpeakersSection({ sessions }: { sessions: ScheduleSessio
               <Reveal as="li" key={s.id} delay={(i % 3) * 90}>
                 <article className="card card-hover group h-full overflow-hidden">
                   <div className={`relative aspect-[4/5] overflow-hidden ${ACCENTS[i % 3]}`}>
-                    {s.speakerPhotoUrl ? (
-                      <img
-                        src={s.speakerPhotoUrl}
-                        alt={`Portrait of ${s.speakerName}${s.companyName ? `, ${s.companyName}` : ''}`}
-                        width={640}
-                        height={800}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover object-top transition-transform duration-700 ease-smooth group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center" role="img" aria-label={`${s.speakerName} (photo not available)`}>
-                        <div className="absolute -right-6 top-0 h-full w-24 -skew-x-[28deg] bg-white/10" aria-hidden="true" />
-                        <svg viewBox="0 0 96 96" className="absolute bottom-0 h-3/4 w-3/4 text-white/15" fill="currentColor" aria-hidden="true">
-                          <circle cx="48" cy="32" r="18" />
-                          <path d="M8 96c0-22 18-36 40-36s40 14 40 36z" />
-                        </svg>
-                        <span className="relative font-heading text-5xl font-black text-white" aria-hidden="true">
-                          {initials(s.speakerName || '') || 'IT'}
-                        </span>
-                      </div>
-                    )}
+                    <SpeakerPortrait src={s.speakerPhotoUrl} name={s.speakerName || ''} company={s.companyName} initials={initials(s.speakerName || '') || 'IT'} />
                     <span
                       className={`absolute right-4 top-4 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest ${
                         confirmed ? 'bg-white text-itcg-navy' : 'bg-itcg-navy/70 text-white backdrop-blur'
@@ -101,7 +84,7 @@ export default function SpeakersSection({ sessions }: { sessions: ScheduleSessio
                   <p className="font-heading text-6xl font-black text-itcg-navy/15">{tbaCount}</p>
                   <h3 className="mt-3 font-heading text-xl font-black text-itcg-navy">More speakers to be announced</h3>
                   <p className="mt-2 text-sm leading-relaxed text-itcg-navy/65">
-                    Platinum Technology Partner keynotes are confirmed with sponsors and published here once speakers are named.
+                    Keynote Platinum Technology Partner masih dikonfirmasi bersama sponsor dan akan ditampilkan di sini setelah pembicara ditetapkan.
                   </p>
                 </div>
                 <Link href="/sponsors" className="mt-6 inline-flex text-sm font-extrabold text-itcg-red hover:underline">

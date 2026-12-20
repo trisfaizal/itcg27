@@ -5,9 +5,9 @@ import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 
 const items = [
-  { icon: LayoutGrid, title: 'Tech Exhibition', text: 'Platinum, Gold and Silver partner booths arranged around the ballroom floor.' },
-  { icon: MonitorPlay, title: 'Live demonstrations', text: 'See industrial AI, IoT and security solutions running, not just described.' },
-  { icon: MessagesSquare, title: 'Open conversations', text: 'Dedicated exhibition hours let attendees talk with partner engineers directly.' },
+  { icon: LayoutGrid, title: 'Tech Exhibition', text: 'Booth mitra Platinum, Gold, dan Silver tertata di sekeliling lantai ballroom.' },
+  { icon: MonitorPlay, title: 'Live demonstrations', text: 'Lihat solusi AI industri, IoT, dan keamanan siber berjalan langsung, bukan sekadar dipaparkan.' },
+  { icon: MessagesSquare, title: 'Open conversations', text: 'Jam pameran khusus memungkinkan peserta berbincang langsung dengan engineer mitra.' },
 ];
 
 export default function ExhibitionSection() {
@@ -17,7 +17,7 @@ export default function ExhibitionSection() {
         <Reveal className="relative order-2 lg:order-1">
           <img
             src="/images/event/itcg-exhibition-networking-md.webp"
-            alt="Attendees meeting partner engineers at exhibition booths"
+            alt="Peserta berbincang dengan engineer mitra di booth pameran"
             width={900}
             height={600}
             loading="lazy"
@@ -34,7 +34,7 @@ export default function ExhibitionSection() {
             <SectionHeading
               eyebrow="Exhibition & Experience"
               title="Technology you can touch."
-              lead="The exhibition is where the keynotes turn into conversations. Partners show working solutions, and attendees compare options in person."
+              lead="Pameran adalah tempat keynote berubah menjadi percakapan. Mitra memperagakan solusi yang berjalan, dan peserta dapat membandingkan pilihan secara langsung."
             />
           </Reveal>
           <ul className="mt-10 space-y-6">

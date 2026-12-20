@@ -5,9 +5,9 @@ import Countdown from '@/components/Countdown';
 import { EVENT } from '@/lib/event';
 
 const stats = [
-  { value: '200+', label: 'IT leaders & practitioners' },
-  { value: '6th', label: 'Edition since 2017' },
-  { value: '3', label: 'Industrial regions' },
+  { value: '200+', label: 'Pimpinan & praktisi IT' },
+  { value: '6th', label: 'Edisi sejak 2017' },
+  { value: '3', label: 'Wilayah industri' },
 ];
 
 export default function HeroSection() {

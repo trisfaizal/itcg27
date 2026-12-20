@@ -7,25 +7,25 @@ const highlights = [
   {
     icon: Cpu,
     title: 'Technology',
-    text: 'Keynotes from Platinum Technology Partners on industrial AI, IoT and cybersecurity, with live demos at the exhibition.',
+    text: 'Keynote dari Platinum Technology Partner tentang AI industri, IoT, dan keamanan siber, lengkap dengan demo langsung di area pameran.',
     tag: 'AI · IoT · Cyber',
   },
   {
     icon: Factory,
     title: 'Industry',
-    text: 'An executive panel of IT leaders from industrial estates shares what works on real production floors.',
+    text: 'Panel eksekutif pimpinan IT dari kawasan industri berbagi praktik yang terbukti berjalan di lantai produksi.',
     tag: 'Executive Panel',
   },
   {
     icon: Handshake,
     title: 'Networking',
-    text: 'Structured networking, shared meals and open exhibition hours give attendees time to meet peers and partners.',
+    text: 'Sesi networking terarah, makan bersama, dan jam pameran terbuka memberi peserta waktu untuk bertemu rekan sejawat dan mitra.',
     tag: 'Meet & Connect',
   },
   {
     icon: Users,
     title: 'Community',
-    text: 'Built on the CONNECT values of collaboration, ownership, networking, noble impact, excellence, continuous learning and trust.',
+    text: 'Dibangun di atas nilai CONNECT: collaboration, ownership, networking, noble impact, excellence, continuous learning, dan trust.',
     tag: 'KOMITKABE',
   },
 ];
@@ -40,7 +40,7 @@ export default function HighlightsSection() {
             tone="dark"
             eyebrow="Event Highlights"
             title="Four experiences, two days."
-            lead="Everything at ITCG 2027 is designed around practical exchange between the people who run industrial technology."
+            lead="Seluruh rangkaian ITCG 2027 dirancang untuk pertukaran pengalaman praktis di antara para pelaku teknologi industri."
           />
         </Reveal>
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

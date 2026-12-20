@@ -5,7 +5,7 @@ import SectionHeading from '@/components/ui/SectionHeading';
 const facts = [
   { k: '2006', v: 'KOMITKABE berdiri sebagai forum bagi manajer dan engineer IT kawasan industri' },
   { k: '2017', v: 'ITCG pertama digelar, kini memasuki edisi keenam' },
-  { k: '3 wilayah', v: 'Kawasan industri Karawang, Bekasi, dan Purwakarta' },
+  { k: '3 regions', v: 'Kawasan industri Karawang, Bekasi, dan Purwakarta' },
 ];
 
 export default function AboutSection() {
@@ -16,8 +16,8 @@ export default function AboutSection() {
         <div className="lg:col-span-7">
           <Reveal>
             <SectionHeading
-              eyebrow="Tentang ITCG"
-              title={<>Tempat pimpinan IT industri <span className="text-itcg-blue">terhubung, belajar, dan menentukan arah.</span></>}
+              eyebrow="About ITCG"
+              title={<>Where industrial IT leaders <span className="text-itcg-blue">connect, learn and decide.</span></>}
             />
           </Reveal>
           <Reveal delay={100}>
@@ -47,12 +47,12 @@ export default function AboutSection() {
           <div className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl bg-itcg-red" aria-hidden="true" />
           <div className="absolute -left-4 -top-4 h-1/2 w-1/2 rounded-2xl bg-itcg-blue" aria-hidden="true" />
           <img
-            src="/images/event/itcg-keynote-presentation-md.webp"
-            alt="Pembicara memaparkan materi kepada peserta di ballroom Sutan Raja"
+            src="/images/event/itcg-about-community-group-portrait.webp"
+            alt="Foto bersama peserta IT Community Gathering di ballroom dengan layar KOMITKABE Synergy 2024"
             width={900}
             height={600}
             loading="lazy"
-            className="relative aspect-[4/5] w-full rounded-2xl object-cover object-center shadow-card"
+            className="relative aspect-[4/5] w-full rounded-2xl object-cover object-bottom shadow-card"
           />
         </Reveal>
       </div>
