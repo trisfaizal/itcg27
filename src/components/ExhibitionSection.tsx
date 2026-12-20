@@ -2,7 +2,6 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, MonitorPlay, LayoutGrid, MessagesSquare } from 'lucide-react';
 import Reveal from '@/components/ui/Reveal';
-import SectionHeading from '@/components/ui/SectionHeading';
 
 const items = [
   { icon: LayoutGrid, title: 'Tech Exhibition', text: 'Booth mitra Platinum, Gold, dan Silver menghadirkan berbagai solusi teknologi industri dalam satu area pameran yang dirancang untuk memudahkan eksplorasi dan interaksi.' },
@@ -13,8 +12,16 @@ const items = [
 export default function ExhibitionSection() {
   return (
     <section id="exhibition" className="section bg-white">
-      <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <Reveal className="relative order-2 lg:order-1">
+      <div className="container-page">
+        <Reveal>
+          <p className="eyebrow">Exhibition &amp; Experience</p>
+          <h2 className="section-title mt-4 lg:whitespace-nowrap">Technology you can touch.</h2>
+          <p className="section-lead w-full max-w-none">
+            Area pameran menjadi ruang interaksi langsung antara penyedia teknologi dan pelaku industri. Mitra teknologi menghadirkan demonstrasi solusi nyata, sementara peserta dapat mengeksplorasi inovasi, berdiskusi dengan para ahli, serta menemukan solusi yang sesuai dengan kebutuhan industri mereka.
+          </p>
+        </Reveal>
+        <div className="mt-14 grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <Reveal className="relative">
           <img
             src="/images/event/itcg-exhibition-networking-md.webp"
             alt="Peserta berbincang dengan engineer mitra di booth pameran"
@@ -29,15 +36,8 @@ export default function ExhibitionSection() {
           </div>
         </Reveal>
 
-        <div className="order-1 lg:order-2">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Exhibition & Experience"
-              title="Technology you can touch."
-              lead="Area pameran menjadi ruang interaksi langsung antara penyedia teknologi dan pelaku industri. Mitra teknologi menghadirkan demonstrasi solusi nyata, sementara peserta dapat mengeksplorasi inovasi, berdiskusi dengan para ahli, serta menemukan solusi yang sesuai dengan kebutuhan industri mereka."
-            />
-          </Reveal>
-          <ul className="mt-10 space-y-6">
+        <div>
+          <ul className="space-y-6">
             {items.map((it, i) => (
               <Reveal as="li" key={it.title} delay={i * 90} className="flex gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-itcg-blue/10 text-itcg-blue">
@@ -53,6 +53,7 @@ export default function ExhibitionSection() {
           <Link href="/booths" className="btn btn-blue mt-10">
             Explore booth floor plan <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
+        </div>
         </div>
       </div>
     </section>
