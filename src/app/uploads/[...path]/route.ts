@@ -17,10 +17,10 @@ const MIME_TYPES: Record<string, string> = {
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { path: string[] } }
+  { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    const pathSegments = params.path;
+    const pathSegments = (await params).path;
     if (!pathSegments || pathSegments.length === 0) {
       return new NextResponse('Not Found', { status: 404 });
     }

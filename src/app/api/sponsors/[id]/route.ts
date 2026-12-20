@@ -4,14 +4,14 @@ import { isUserAuthenticated } from '@/lib/auth';
 
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    if (!isUserAuthenticated()) {
+    if (!(await isUserAuthenticated())) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { id } = params;
+    const { id } = await params;
     const body = await req.json();
     const { companyName, tier, status, category, logoUrl, websiteUrl, shortDescription, displayOrder } = body;
 
@@ -41,14 +41,14 @@ export async function PUT(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    if (!isUserAuthenticated()) {
+    if (!(await isUserAuthenticated())) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { id } = params;
+    const { id } = await params;
 
     await prisma.sponsor.delete({
       where: { id },

@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 async function handleBulkDelete(req: NextRequest) {
   try {
-    if (!isUserAuthenticated()) {
+    if (!(await isUserAuthenticated())) {
       return NextResponse.json(
         { error: 'Unauthorized: Sesi autentikasi admin tidak valid atau telah berakhir' },
         { status: 401 }

@@ -4,7 +4,7 @@ import { isUserAuthenticated } from '@/lib/auth';
 import AdminDashboardClient from './AdminDashboardClient';
 
 export default async function AdminPage() {
-  const authenticated = isUserAuthenticated();
+  const authenticated = await isUserAuthenticated();
 
   if (!authenticated) {
     redirect('/admin/login');
