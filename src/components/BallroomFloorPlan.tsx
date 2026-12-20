@@ -201,7 +201,7 @@ const zones: Record<string, ZoneDetail> = {
     badge: 'Main Entrance & Gate',
     badgeColor: 'bg-itcg-navy text-white',
     dimensions: 'Pintu Ganda Lebar 6.0 m (Center Bottom)',
-    capacity: 'Alur Masuk 300+ Peserta & VIP',
+    capacity: 'Alur Masuk 200+ Peserta & VIP',
     power: 'Terminal Scanner Barcode & Digital Check-in',
     description: 'Pintu gerbang utama ballroom dilengkapi meja registrasi digital QR barcode cepat, welcoming corner, dan pengambilan lanyard peserta.',
     amenities: [
@@ -217,7 +217,7 @@ const zones: Record<string, ZoneDetail> = {
     badge: 'Hospitality & Refreshment',
     badgeColor: 'bg-itcg-blue text-white',
     dimensions: '6.0 m x 3.0 m (Sayap Kanan Depan)',
-    capacity: 'Hospitality Snack & Refreshment 300+ Peserta',
+    capacity: 'Hospitality Snack & Refreshment 200+ Peserta',
     power: 'Power 3.000 Watt untuk Coffee Maker & Chiller',
     description: 'Area snack, coffee break espresso bar, dan catering refreshment untuk peserta dan VIP di sisi kanan depan saat jeda sesi acara.',
     amenities: [

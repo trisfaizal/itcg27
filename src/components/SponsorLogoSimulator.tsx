@@ -413,7 +413,7 @@ export default function SponsorLogoSimulator() {
                           MAIN ACCESS PORTAL
                         </span>
                         <span className="text-[9px] text-slate-400">
-                          Alur Masuk 300+ Praktisi &amp; Pimpinan IT
+                          Alur Masuk 200+ Praktisi &amp; Pimpinan IT
                         </span>
                       </div>
 
@@ -688,7 +688,7 @@ export default function SponsorLogoSimulator() {
                         {/* Back Note */}
                         <div className="pt-2 border-t border-[#E6E9F2] text-center">
                           <span className="text-[8px] text-itcg-navy/70 font-mono block">
-                            Diberikan kepada seluruh 300+ peserta &amp; pimpinan IT
+                            Diberikan kepada seluruh 200+ peserta &amp; pimpinan IT
                           </span>
                         </div>
                       </div>
@@ -775,13 +775,13 @@ export default function SponsorLogoSimulator() {
               </div>
               <p className="text-itcg-navy/75 leading-relaxed text-[11.5px]">
                 {activeMedia === 'videotron' &&
-                  'Logo mitra tampil dominan pada layar LED utama 16x6m di sepanjang sesi keynote, panel diskusi, dan seremoni pembukaan di hadapan 300+ pimpinan dan praktisi IT.'}
+                  'Logo mitra tampil dominan pada layar LED utama 16x6m di sepanjang sesi keynote, panel diskusi, dan seremoni pembukaan di hadapan 200+ pimpinan dan praktisi IT.'}
                 {activeMedia === 'gate' &&
                   'Menjadi titik sambutan visual pertama bagi seluruh peserta, pembicara, dan tamu VIP saat memasuki area utama ballroom konferensi.'}
                 {activeMedia === 'backdrop' &&
                   'Tampil pada area registrasi dan dinding foto resmi yang menjadi latar dokumentasi serta publikasi media sosial peserta selama acara berlangsung.'}
                 {activeMedia === 'idcard' &&
-                  'Logo mitra dicetak pada sisi belakang kartu identitas PVC (90mm x 125mm) yang dikenakan wajib oleh seluruh 300+ peserta, pembicara, dan panitia selama 2 hari penuh acara.'}
+                  'Logo mitra dicetak pada sisi belakang kartu identitas PVC (90mm x 125mm) yang dikenakan wajib oleh seluruh 200+ peserta, pembicara, dan panitia selama 2 hari penuh acara.'}
               </p>
             </div>
 

@@ -38,7 +38,7 @@ export default function BoothsPage() {
               </h1>
 
               <p className="text-sm sm:text-base text-itcg-navy/70 mt-3 leading-relaxed">
-                Jelajahi denah interaktif 2D dan visualisasi render 3D Main Ballroom ITCG 2027. Pilih titik booth strategis untuk demonstrasi teknologi perusahaan Anda di hadapan 300+ pimpinan dan praktisi IT kawasan industri.
+                Jelajahi denah interaktif 2D dan visualisasi render 3D Main Ballroom ITCG 2027. Pilih titik booth strategis untuk demonstrasi teknologi perusahaan Anda di hadapan 200+ pimpinan dan praktisi IT kawasan industri.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 mt-4 text-xs text-itcg-navy/70">

@@ -391,6 +391,14 @@ export default function InteractiveBoothMap() {
                   </div>
                 </div>
 
+                {/* Mezzanine (Lantai Atas): bentang horizontal di sisi atas Pintu Masuk & booth S */}
+                <div className="mt-2 w-full py-1.5 px-3 bg-indigo-50 border border-indigo-200 rounded-xl flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5 text-[10px] text-indigo-900 shadow-2xs">
+                  <span className="flex items-center gap-1.5 font-bold">
+                    <Users className="w-3.5 h-3.5 text-indigo-600" />
+                    <span>Area Mezzanine (Lantai Atas)</span>
+                  </span>
+                  <span className="font-medium text-indigo-700">Kursi Teater Khusus Tim Sponsor &amp; FOH Production</span>
+                </div>
                 {/* Area Tengah: Left Wall (Pintu Masuk & S-01..S-06) + Center (Round Tables & Mezzanine) */}
                 <div className="flex items-stretch justify-between py-5 my-2 gap-4 flex-1 min-h-[380px]">
                   
@@ -422,17 +430,8 @@ export default function InteractiveBoothMap() {
 
                   {/* Center: Main Audience Area with Round Tables */}
                   <div className="flex-1 flex flex-col items-center justify-center px-4 relative">
-                    {/* Mezzanine Indicator Banner */}
-                    <div className="absolute top-0 inset-x-4 py-1.5 px-3 bg-indigo-50 border border-indigo-200 rounded-full flex items-center justify-between text-[10px] text-indigo-900 shadow-2xs">
-                      <span className="flex items-center gap-1.5 font-bold">
-                        <Users className="w-3.5 h-3.5 text-indigo-600" />
-                        <span>Area Mezzanine (Lantai Atas)</span>
-                      </span>
-                      <span className="font-medium text-indigo-700">Kursi Teater Khusus Tim Sponsor &amp; FOH Production</span>
-                    </div>
-
                     {/* Round Banquet Tables Cluster */}
-                    <div className="grid grid-cols-5 sm:grid-cols-7 gap-3 sm:gap-4 mt-10 mb-2">
+                    <div className="grid grid-cols-5 sm:grid-cols-7 gap-3 sm:gap-4 mb-2">
                       {Array.from({ length: 21 }).map((_, i) => (
                         <div
                           key={i}

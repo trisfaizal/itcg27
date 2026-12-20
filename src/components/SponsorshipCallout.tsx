@@ -24,12 +24,12 @@ export default function SponsorshipCallout() {
                 <h2 className="section-title">
                   Showcase Your Technology to <br className="hidden sm:inline" />
                   <span className="text-itcg-blue">
-                    300+ Industrial IT Leaders
+                    200+ Industrial IT Leaders
                   </span>
                 </h2>
 
                 <p className="text-sm sm:text-base text-itcg-navy/80 leading-relaxed max-w-2xl font-normal">
-                  Posisikan brand teknologi Anda di pusat transformasi kawasan industri. Berinteraksi langsung dengan 300+ pimpinan dan praktisi IT (IT Manager, IT Lead, hingga System &amp; Infrastructure Engineer) yang aktif mengevaluasi solusi enterprise di koridor industri Karawang, Bekasi, dan Purwakarta (mencakup EJIP, MM2100, Jababeka, GIIC, Suryacipta, dan kawasan industri sekitarnya).
+                  Posisikan brand teknologi Anda di pusat transformasi kawasan industri. Berinteraksi langsung dengan 200+ pimpinan dan praktisi IT (IT Manager, IT Lead, hingga System &amp; Infrastructure Engineer) yang aktif mengevaluasi solusi enterprise di koridor industri Karawang, Bekasi, dan Purwakarta (mencakup EJIP, MM2100, Jababeka, GIIC, Suryacipta, dan kawasan industri sekitarnya).
                 </p>
               </div>
 

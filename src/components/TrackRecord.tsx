@@ -54,7 +54,7 @@ const historyMilestones = [
     year: '2027',
     theme: 'INTELLIGENCE IN MOTION: Driving Smart Industry. Securing the Future.',
     venue: 'Sutan Raja Hotel and Convention Centre, Soreang, Bandung',
-    participants: '300+ IT Leaders & Practitioners',
+    participants: '200+ IT Leaders & Practitioners',
     description: 'Akselerasi penerapan Artificial Intelligence, integrasi Industrial IoT, serta penguatan Zero-Trust Cybersecurity untuk mendorong transformasi industri cerdas dan ketahanan sistem jangka panjang.',
     active: true,
   },

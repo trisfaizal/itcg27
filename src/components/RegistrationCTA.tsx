@@ -15,7 +15,7 @@ export default function RegistrationCTA() {
           Be in the room where industrial IT moves forward.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base text-white/80 sm:text-lg">
-          Join 300+ IT leaders and practitioners at {EVENT.shortName}. Register as a participant, or bring your technology to the exhibition as a partner.
+          Join 200+ IT leaders and practitioners at {EVENT.shortName}. Register as a participant, or bring your technology to the exhibition as a partner.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href={EVENT.registrationUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full sm:w-auto sm:min-w-[240px]">

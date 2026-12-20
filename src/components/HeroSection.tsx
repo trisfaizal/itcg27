@@ -5,7 +5,7 @@ import Countdown from '@/components/Countdown';
 import { EVENT } from '@/lib/event';
 
 const stats = [
-  { value: '300+', label: 'IT leaders & practitioners' },
+  { value: '200+', label: 'IT leaders & practitioners' },
   { value: '6th', label: 'Edition since 2017' },
   { value: '3', label: 'Industrial regions' },
 ];

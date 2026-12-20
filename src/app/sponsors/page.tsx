@@ -73,7 +73,7 @@ export default async function SponsorsPage() {
                 Partnership Opportunities &amp; Industrial Technology Exhibition
               </h1>
               <p className="text-base sm:text-lg text-itcg-gray/85 leading-relaxed">
-                Jembatani solusi teknologi perusahaan Anda dengan 300+ praktisi dan penentu kebijakan IT kawasan industri Karawang, Bekasi, dan Purwakarta. Temukan gambaran fasilitas, ketersediaan slot kemitraan, dan alur kemitraan terpadu.
+                Jembatani solusi teknologi perusahaan Anda dengan 200+ praktisi dan penentu kebijakan IT kawasan industri Karawang, Bekasi, dan Purwakarta. Temukan gambaran fasilitas, ketersediaan slot kemitraan, dan alur kemitraan terpadu.
               </p>
             </div>
           </div>
@@ -211,7 +211,7 @@ export default async function SponsorsPage() {
                     Main Stage Keynote &amp; Front-Row Booth
                   </h3>
                   <p className="text-xs text-itcg-navy/70 mt-1">
-                    Paket kemitraan paling prestisius dengan eksposur keynote panggung utama dan akses langsung ke 300+ pengambil keputusan IT industri.
+                    Paket kemitraan paling prestisius dengan eksposur keynote panggung utama dan akses langsung ke 200+ pengambil keputusan IT industri.
                   </p>
 
                   <div className="mt-6 space-y-3 text-xs text-itcg-navy/85">
