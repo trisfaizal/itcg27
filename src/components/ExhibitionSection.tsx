@@ -5,9 +5,9 @@ import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 
 const items = [
-  { icon: LayoutGrid, title: 'Tech Exhibition', text: 'Booth mitra Platinum, Gold, dan Silver tertata di sekeliling lantai ballroom.' },
-  { icon: MonitorPlay, title: 'Live demonstrations', text: 'Lihat solusi AI industri, IoT, dan keamanan siber berjalan langsung, bukan sekadar dipaparkan.' },
-  { icon: MessagesSquare, title: 'Open conversations', text: 'Jam pameran khusus memungkinkan peserta berbincang langsung dengan engineer mitra.' },
+  { icon: LayoutGrid, title: 'Tech Exhibition', text: 'Booth mitra Platinum, Gold, dan Silver menghadirkan berbagai solusi teknologi industri dalam satu area pameran yang dirancang untuk memudahkan eksplorasi dan interaksi.' },
+  { icon: MonitorPlay, title: 'Live demonstrations', text: 'Saksikan langsung penerapan AI industri, IoT, dan keamanan siber melalui demonstrasi solusi nyata dari para mitra teknologi.' },
+  { icon: MessagesSquare, title: 'Open conversations', text: 'Manfaatkan sesi pameran untuk berdiskusi langsung dengan engineer dan perwakilan mitra teknologi, menggali kebutuhan, serta mengeksplorasi peluang kolaborasi.' },
 ];
 
 export default function ExhibitionSection() {
@@ -34,7 +34,7 @@ export default function ExhibitionSection() {
             <SectionHeading
               eyebrow="Exhibition & Experience"
               title="Technology you can touch."
-              lead="Pameran adalah tempat keynote berubah menjadi percakapan. Mitra memperagakan solusi yang berjalan, dan peserta dapat membandingkan pilihan secara langsung."
+              lead="Area pameran menjadi ruang interaksi langsung antara penyedia teknologi dan pelaku industri. Mitra teknologi menghadirkan demonstrasi solusi nyata, sementara peserta dapat mengeksplorasi inovasi, berdiskusi dengan para ahli, serta menemukan solusi yang sesuai dengan kebutuhan industri mereka."
             />
           </Reveal>
           <ul className="mt-10 space-y-6">

@@ -23,13 +23,16 @@ export default function AboutSection() {
           <Reveal delay={100}>
             <div className="mt-8 space-y-5 text-base leading-relaxed text-itcg-navy/75 sm:text-lg">
               <p>
-                IT Community Gathering (ITCG) adalah acara unggulan KOMITKABE, Komunitas IT Kawasan Industri. ITCG mempertemukan
-                pimpinan dan praktisi IT dari perusahaan manufaktur dengan para mitra teknologi yang melayani kebutuhan mereka.
+                IT Community Gathering (ITCG) merupakan forum strategis teknologi industri yang diselenggarakan oleh KOMITKABE
+                (Komunitas IT Kawasan Industri). ITCG mempertemukan para pemimpin dan praktisi teknologi informasi dari berbagai
+                perusahaan industri dengan mitra teknologi untuk berbagi wawasan, memperluas kolaborasi, dan mendorong
+                transformasi digital di kawasan industri.
               </p>
               <p>
-                Edisi 2027 mengusung tema <strong className="font-bold text-itcg-navy">Intelligence in Motion</strong> dan membahas
-                tiga pertanyaan praktis bagi industri cerdas: bagaimana menerapkan AI di lantai produksi, bagaimana
-                menghubungkan IT dan OT dengan aman, dan bagaimana menjaga produksi tetap berjalan saat ancaman siber meningkat.
+                Mengusung tema <strong className="font-bold text-itcg-navy">Intelligence in Motion</strong>, ITCG 2027 berfokus
+                pada penerapan teknologi cerdas untuk menjawab tantangan industri masa kini. Pembahasan mencakup pemanfaatan AI
+                di lingkungan produksi, integrasi IT dan OT yang aman, serta penguatan ketahanan operasional dan keamanan siber
+                untuk menjaga keberlangsungan bisnis.
               </p>
             </div>
           </Reveal>
