@@ -346,7 +346,7 @@ export default function SponsorGrid({
                         </div>
 
                         <p className="text-xs text-itcg-navy/70 mt-2 max-w-[240px] mx-auto leading-relaxed">
-                          Panggung presentasi eksklusif dan eksposur brand utama di hadapan 300+ praktisi serta pimpinan IT kawasan industri Karawang, Bekasi, dan Purwakarta.
+                          Panggung presentasi eksklusif dan eksposur brand utama di hadapan 200+ praktisi serta pimpinan IT kawasan industri Karawang, Bekasi, dan Purwakarta.
                         </p>
                       </div>
 

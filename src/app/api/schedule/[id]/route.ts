@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { isUserAuthenticated } from '@/lib/auth';
+import { normalizeSpeakerPhotoUrl, removeSpeakerPhotoFile } from '@/lib/speakerPhoto';
 
 export const dynamic = 'force-dynamic';
 
@@ -61,7 +62,12 @@ async function updateSession(
       stage,
       location,
       status,
+      speakerPhotoUrl,
     } = body;
+    const newPhoto = normalizeSpeakerPhotoUrl(speakerPhotoUrl);
+    const existing = newPhoto !== undefined
+      ? await prisma.scheduleSession.findUnique({ where: { id }, select: { speakerPhotoUrl: true } })
+      : null;
 
     let finalCategory = category;
     if (isPlatinum || category === 'PLATINUM PARTNER' || category === 'PLATINUM') {
@@ -83,9 +89,13 @@ async function updateSession(
         companyName: (companyName !== undefined ? companyName : company) !== undefined ? (companyName || company) : undefined,
         stage: (stage !== undefined ? stage : location) !== undefined ? (stage || location) : undefined,
         status: status !== undefined ? status : undefined,
+        speakerPhotoUrl: newPhoto,
       },
     });
-
+    // Remove the replaced/removed file only after the DB update succeeded
+    if (existing?.speakerPhotoUrl && existing.speakerPhotoUrl !== newPhoto) {
+      removeSpeakerPhotoFile(existing.speakerPhotoUrl);
+    }
     return NextResponse.json(updated);
   } catch (error) {
     console.error('Error updating schedule session:', error);
@@ -120,9 +130,12 @@ export async function DELETE(
     }
 
     const { id } = params;
+    const existingPhoto = await prisma.scheduleSession.findUnique({ where: { id }, select: { speakerPhotoUrl: true } });
     await prisma.scheduleSession.delete({
       where: { id },
     });
+
+    removeSpeakerPhotoFile(existingPhoto?.speakerPhotoUrl);
 
     return NextResponse.json({ success: true, message: 'Sesi jadwal berhasil dihapus' });
   } catch (error) {

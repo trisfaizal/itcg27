@@ -201,7 +201,7 @@ const zones: Record<string, ZoneDetail> = {
     badge: 'Main Entrance & Gate',
     badgeColor: 'bg-itcg-navy text-white',
     dimensions: 'Pintu Ganda Lebar 6.0 m (Center Bottom)',
-    capacity: 'Alur Masuk 300+ Peserta & VIP',
+    capacity: 'Alur Masuk 200+ Peserta & VIP',
     power: 'Terminal Scanner Barcode & Digital Check-in',
     description: 'Pintu gerbang utama ballroom dilengkapi meja registrasi digital QR barcode cepat, welcoming corner, dan pengambilan lanyard peserta.',
     amenities: [
@@ -217,7 +217,7 @@ const zones: Record<string, ZoneDetail> = {
     badge: 'Hospitality & Refreshment',
     badgeColor: 'bg-itcg-blue text-white',
     dimensions: '6.0 m x 3.0 m (Sayap Kanan Depan)',
-    capacity: 'Hospitality Snack & Refreshment 300+ Peserta',
+    capacity: 'Hospitality Snack & Refreshment 200+ Peserta',
     power: 'Power 3.000 Watt untuk Coffee Maker & Chiller',
     description: 'Area snack, coffee break espresso bar, dan catering refreshment untuk peserta dan VIP di sisi kanan depan saat jeda sesi acara.',
     amenities: [
@@ -241,17 +241,14 @@ export default function BallroomFloorPlan() {
   };
 
   return (
-    <section id="venue" className="py-16 sm:py-24 bg-itcg-gray-light/35 relative border-t border-itcg-gray scroll-mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="floor-plan" className="py-16 sm:py-24 bg-itcg-gray-light/35 relative border-t border-itcg-gray scroll-mt-16">
+      <div className="container-page">
 
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#0D2B6B]/8 text-[#0D2B6B] border border-[#0D2B6B]/12">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0D2B6B] shrink-0" />
-              <span>Venue &amp; Interactive Floor Plan</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-itcg-navy tracking-tight leading-tight">
+            <p className="eyebrow mb-4">Venue &amp; Interactive Floor Plan</p>
+            <h2 className="section-title">
               Sutan Raja Hotel &amp; Convention Centre Ballroom
             </h2>
             <p className="text-sm sm:text-base text-itcg-navy/70 mt-2 max-w-2xl">

@@ -40,10 +40,7 @@ export default function ContactFaqAccordion() {
 
   return (
     <div className="rounded-2xl bg-white border border-[#E6E9F2] p-6 sm:p-8 shadow-xs">
-      <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#0066E0]/10 text-[#0066E0] border border-[#0066E0]/15">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#0066E0] shrink-0" />
-        <span>Frequently Asked Questions</span>
-      </div>
+      <p className="eyebrow mb-4">Frequently Asked Questions</p>
       <h3 className="text-xl sm:text-2xl font-heading font-black text-[#0D2B6B] tracking-tight leading-tight">
         Pertanyaan Umum Seputar ITCG 2027
       </h3>

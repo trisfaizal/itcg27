@@ -420,19 +420,23 @@ export default function InteractiveBoothMap() {
                     </div>
                   </div>
 
+                  {/* Mezzanine (Lantai Atas): kolom vertikal tepat di kanan booth S-01..S-06, dari Pintu Masuk Atas sampai Pintu Masuk Bawah */}
+                  <div
+                    className="w-[76px] shrink-0 self-stretch flex flex-col items-center justify-between gap-3 rounded-xl bg-indigo-50 border border-indigo-200 px-1.5 py-4 text-indigo-900 shadow-2xs"
+                    aria-label="Area Mezzanine (Lantai Atas): Kursi Teater Khusus Tim Sponsor dan FOH Production"
+                  >
+                    <Users className="w-5 h-5 shrink-0 text-indigo-600" />
+                    <span className="[writing-mode:vertical-rl] rotate-180 max-h-[45%] text-[11px] font-heading font-extrabold uppercase tracking-[0.14em] text-center leading-tight">
+                      Area Mezzanine (Lantai Atas)
+                    </span>
+                    <span className="[writing-mode:vertical-rl] rotate-180 max-h-[45%] text-[10px] font-medium text-indigo-700 text-center leading-tight">
+                      Kursi Teater Khusus Tim Sponsor &amp; FOH Production
+                    </span>
+                  </div>
                   {/* Center: Main Audience Area with Round Tables */}
                   <div className="flex-1 flex flex-col items-center justify-center px-4 relative">
-                    {/* Mezzanine Indicator Banner */}
-                    <div className="absolute top-0 inset-x-4 py-1.5 px-3 bg-indigo-50 border border-indigo-200 rounded-full flex items-center justify-between text-[10px] text-indigo-900 shadow-2xs">
-                      <span className="flex items-center gap-1.5 font-bold">
-                        <Users className="w-3.5 h-3.5 text-indigo-600" />
-                        <span>Area Mezzanine (Lantai Atas)</span>
-                      </span>
-                      <span className="font-medium text-indigo-700">Kursi Teater Khusus Tim Sponsor &amp; FOH Production</span>
-                    </div>
-
                     {/* Round Banquet Tables Cluster */}
-                    <div className="grid grid-cols-5 sm:grid-cols-7 gap-3 sm:gap-4 mt-10 mb-2">
+                    <div className="grid grid-cols-5 sm:grid-cols-7 gap-3 sm:gap-4 mb-2">
                       {Array.from({ length: 21 }).map((_, i) => (
                         <div
                           key={i}

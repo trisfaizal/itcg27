@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Mail, MapPin, Calendar, Lock, ArrowUpRight } from 'lucide-react';
+import { Mail, MapPin, Calendar, Lock, ArrowUpRight, Phone } from 'lucide-react';
+import { NAV_LINKS, EVENT } from '@/lib/event';
 import ModularGeometricTiles from '@/components/ModularGeometricTiles';
 
 export default function Footer() {
@@ -61,7 +62,7 @@ export default function Footer() {
                 title="Kunjungi Website Resmi KOMITKABE"
               >
                 <span>Kunjungi Website Resmi</span>
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </div>
@@ -71,7 +72,7 @@ export default function Footer() {
             <h4 className="text-xs font-heading font-bold text-white uppercase tracking-widest pb-1.5 border-b border-white/20">
               Event Details
             </h4>
-            <div className="space-y-3 text-xs text-itcg-gray/90">
+            <div className="space-y-3 text-sm text-itcg-gray/90">
               <div className="flex items-start space-x-2">
                 <Calendar className="w-4 h-4 text-itcg-red flex-shrink-0 mt-0.5" />
                 <span>
@@ -95,37 +96,14 @@ export default function Footer() {
             <h4 className="text-xs font-heading font-bold text-white uppercase tracking-widest pb-1.5 border-b border-white/20">
               Navigation
             </h4>
-            <ul className="space-y-2 text-xs text-itcg-gray/80">
-              <li>
-                <Link href="/#about" className="hover:text-white transition-colors">
-                  About Event
-                </Link>
-              </li>
-              <li>
-                <Link href="/#partners" className="hover:text-white transition-colors">
-                  Sponsors &amp; Partners
-                </Link>
-              </li>
-              <li>
-                <Link href="/#schedule" className="hover:text-white transition-colors">
-                  Event Schedule
-                </Link>
-              </li>
-              <li>
-                <Link href="/booths" className="hover:text-white transition-colors text-itcg-blue-light font-medium">
-                  Denah Booth &amp; Booking
-                </Link>
-              </li>
-              <li>
-                <Link href="/#venue" className="hover:text-white transition-colors">
-                  Ballroom Floor Plan
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact Secretariat
-                </Link>
-              </li>
+            <ul className="space-y-2.5 text-sm text-itcg-gray/80">
+              {NAV_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="hover:text-white transition-colors">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link href="/sponsors" className="text-itcg-blue-light hover:text-white transition-colors inline-flex items-center space-x-1">
                   <span>Sponsorship Tiers</span>
@@ -140,7 +118,7 @@ export default function Footer() {
             <h4 className="text-xs font-heading font-bold text-white uppercase tracking-widest pb-1.5 border-b border-white/20">
               Organizing Committee
             </h4>
-            <div className="space-y-2.5 text-xs text-itcg-gray/90">
+            <div className="space-y-2.5 text-sm text-itcg-gray/90">
               <div className="flex items-center space-x-2">
                 <Mail className="w-4 h-4 text-itcg-red flex-shrink-0" />
                 <a
@@ -159,6 +137,22 @@ export default function Footer() {
                   official@komitkabe.id
                 </a>
               </div>
+              <div className="flex items-center space-x-2">
+                <Phone className="w-4 h-4 text-itcg-red flex-shrink-0" />
+                <a
+                  href="https://wa.me/6281219884085?text=Halo%20Panitia%20ITCG%202027"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white hover:underline transition-colors"
+                >
+                  WhatsApp Ketua Panitia
+                </a>
+              </div>
+            </div>
+            <div className="pt-4">
+              <a href={EVENT.registrationUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[44px] !py-2.5 text-xs">
+                Register Now <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
             </div>
 
             <div className="pt-3">

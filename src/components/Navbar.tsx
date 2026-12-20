@@ -1,192 +1,117 @@
 'use client';
-
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { EVENT, NAV_LINKS } from '@/lib/event';
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-
-  const isContact = pathname === '/contact';
-  const isBooths = pathname === '/booths';
+  const isHome = pathname === '/';
+  // Transparent over the homepage hero only; every other page uses the solid bar.
+  const solid = scrolled || !isHome || open;
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const isActive = (href: string) => !href.includes('#') && pathname === href;
+
+  const linkClass = (href: string) =>
+    `relative px-1 py-2 font-heading text-[13px] font-bold tracking-wide transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-itcg-blue rounded ${
+      solid ? 'text-itcg-navy hover:text-itcg-blue' : 'text-white/90 hover:text-white'
+    } ${isActive(href) ? (solid ? '!text-itcg-blue' : '!text-white') : ''}`;
+
   return (
-    <header className="fixed top-3 sm:top-4 left-0 right-0 z-50 pointer-events-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          className={`pointer-events-auto w-full h-14 sm:h-16 px-5 sm:px-7 rounded-2xl bg-white/95 backdrop-blur-md border ${
-            scrolled
-              ? 'shadow-[0_16px_36px_-12px_rgba(13,43,107,0.20)] border-[#D5DCEB]'
-              : 'border-[#E6E9F2] shadow-[0_12px_32px_-12px_rgba(13,43,107,0.14)]'
-          } flex items-center justify-between transition-all duration-300`}
-        >
-        {/* Left: Official ITCG Brand Logo */}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-smooth ${
+        solid ? 'bg-white/95 shadow-[0_8px_30px_-16px_rgba(13,43,107,0.35)] backdrop-blur-md' : 'bg-transparent'
+      }`}
+    >
+      <div className="container-page flex h-[72px] items-center justify-between gap-6 sm:h-20">
         <Link
           href="/"
-          className="flex items-center group flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-[#0066E0]/40 rounded-lg p-1"
-          title="KOMITKABE ITCG 2027"
+          aria-label="ITCG 2027 home"
+          className={`flex shrink-0 items-center rounded-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-itcg-blue ${
+            solid ? 'p-1' : 'bg-white px-3 py-2 shadow-lg'
+          }`}
         >
-          <img
-            src="/images/itcg-logo.png"
-            alt="ITCG - IT Community Gathering"
-            className="h-6 sm:h-7 w-auto object-contain transition-transform group-hover:scale-[1.02]"
-          />
+          <img src="/images/itcg-logo.png" alt="ITCG - IT Community Gathering" width={777} height={235} className="h-7 w-auto sm:h-8" />
         </Link>
 
-        {/* Center: Desktop Navigation Links (md:flex) */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 whitespace-nowrap">
-          <Link
-            href="/#about"
-            className="text-sm font-medium text-[#0D2B6B] hover:text-[#0066E0] transition-colors whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#0066E0]/40 rounded-md px-1 py-0.5"
-          >
-            About
-          </Link>
-          <Link
-            href="/#partners"
-            className="text-sm font-medium text-[#0D2B6B] hover:text-[#0066E0] transition-colors whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#0066E0]/40 rounded-md px-1 py-0.5"
-          >
-            Partners
-          </Link>
-          <Link
-            href="/booths"
-            className={`text-sm transition-colors whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#0066E0]/40 rounded-md px-1 py-0.5 ${
-              isBooths
-                ? 'text-[#0066E0] font-semibold'
-                : 'font-medium text-[#0D2B6B] hover:text-[#0066E0]'
-            }`}
-          >
-            Booths
-          </Link>
-          <Link
-            href="/#schedule"
-            className="text-sm font-medium text-[#0D2B6B] hover:text-[#0066E0] transition-colors whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#0066E0]/40 rounded-md px-1 py-0.5"
-          >
-            Schedule
-          </Link>
-          <Link
-            href="/#venue"
-            className="text-sm font-medium text-[#0D2B6B] hover:text-[#0066E0] transition-colors whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#0066E0]/40 rounded-md px-1 py-0.5"
-          >
-            Venue
-          </Link>
-          <Link
-            href="/contact"
-            className={`text-sm transition-colors whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#0066E0]/40 rounded-md px-1 py-0.5 ${
-              isContact
-                ? 'text-[#0066E0] font-semibold'
-                : 'font-medium text-[#0D2B6B] hover:text-[#0066E0]'
-            }`}
-          >
-            Contact
-          </Link>
+        <nav aria-label="Primary" className="hidden items-center gap-5 xl:gap-7 lg:flex">
+          {NAV_LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className={linkClass(l.href)} aria-current={isActive(l.href) ? 'page' : undefined}>
+              {l.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Right: KOMITKABE Button & Mobile Toggle */}
-        <div className="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
-          {/* Primary External Action: KOMITKABE Main Portal */}
+        <div className="flex items-center gap-2 sm:gap-3">
           <a
-            href="https://komitkabe.id"
+            href={EVENT.registrationUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center gap-1.5 bg-[#0D2B6B] hover:bg-[#0066E0] text-white text-xs sm:text-sm font-heading font-bold px-4 sm:px-5 py-2.5 rounded-xl transition-all shadow-xs whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#0066E0]/40 group"
-            title="Kunjungi Portal Utama KOMITKABE"
+            className="btn btn-primary !min-h-[42px] !px-4 !py-2 text-xs sm:!px-5 sm:text-[13px]"
           >
-            <span>KOMITKABE</span>
-            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-itcg-blue-light group-hover:text-white transition-colors" />
+            Register
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
-
-          {/* Mobile Menu Button (md:hidden) */}
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-[#0D2B6B] hover:text-[#0066E0] hover:bg-[#F5F7FA] focus:outline-none focus:ring-2 focus:ring-[#0066E0]/40 transition-colors"
-            aria-label="Toggle Navigation Menu"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            className={`rounded-lg p-2.5 transition-colors lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-itcg-blue ${
+              solid ? 'text-itcg-navy hover:bg-itcg-gray-light' : 'text-white hover:bg-white/10'
+            }`}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
-        {/* Floating Dropdown Menu Mobile (< 768px) */}
-        {mobileMenuOpen && (
-          <div className="pointer-events-auto mt-2 w-full rounded-2xl bg-white border border-[#E6E9F2] shadow-[0_18px_40px_-12px_rgba(13,43,107,0.18)] p-4 flex flex-col gap-2 transition-all">
-            <Link
-              href="/#about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#0D2B6B] hover:bg-[#F5F7FA] hover:text-[#0066E0] transition-colors"
-            >
-              About
-            </Link>
-            <Link
-              href="/#partners"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#0D2B6B] hover:bg-[#F5F7FA] hover:text-[#0066E0] transition-colors"
-            >
-              Partners
-            </Link>
-            <Link
-              href="/booths"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`px-3.5 py-2.5 rounded-xl text-sm transition-colors ${
-                isBooths
-                  ? 'text-[#0066E0] font-semibold bg-itcg-blue-light/50'
-                  : 'font-medium text-[#0D2B6B] hover:bg-[#F5F7FA] hover:text-[#0066E0]'
-              }`}
-            >
-              Booths & Floor Plan
-            </Link>
-            <Link
-              href="/#schedule"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#0D2B6B] hover:bg-[#F5F7FA] hover:text-[#0066E0] transition-colors"
-            >
-              Schedule
-            </Link>
-            <Link
-              href="/#venue"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#0D2B6B] hover:bg-[#F5F7FA] hover:text-[#0066E0] transition-colors"
-            >
-              Venue
-            </Link>
-            <Link
-              href="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`px-3.5 py-2.5 rounded-xl text-sm transition-colors ${
-                isContact
-                  ? 'text-[#0066E0] font-semibold bg-itcg-blue-light/50'
-                  : 'font-medium text-[#0D2B6B] hover:bg-[#F5F7FA] hover:text-[#0066E0]'
-              }`}
-            >
-              Contact
-            </Link>
-            <div className="pt-2 border-t border-[#E6E9F2] mt-1">
-              <a
-                href="https://komitkabe.id"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-heading font-bold text-white bg-[#0D2B6B] hover:bg-[#0066E0] rounded-xl transition-colors shadow-xs"
-              >
-                <span>Portal Utama KOMITKABE</span>
-                <ArrowUpRight className="w-4 h-4 text-white" />
+      {open && (
+        <nav id="mobile-menu" aria-label="Mobile" className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-itcg-gray bg-white lg:hidden">
+          <ul className="container-page flex flex-col py-3">
+            {NAV_LINKS.map((l) => (
+              <li key={l.href} className="border-b border-itcg-gray/70 last:border-0">
+                <Link
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(l.href) ? 'page' : undefined}
+                  className={`flex min-h-[52px] items-center justify-between font-heading text-base font-bold ${
+                    isActive(l.href) ? 'text-itcg-blue' : 'text-itcg-navy'
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li className="grid grid-cols-2 gap-3 pt-4">
+              <a href={EVENT.registrationUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                Register
               </a>
-            </div>
-          </div>
-        )}
-      </div>
+              <Link href={EVENT.sponsorshipPath} onClick={() => setOpen(false)} className="btn btn-outline">
+                Sponsor
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

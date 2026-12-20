@@ -88,10 +88,7 @@ export default function SponsorLogoSimulator() {
 
         {/* Section Header */}
         <div className="pb-6 border-b border-[#E6E9F2]">
-          <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#0066E0]/10 text-[#0066E0] border border-[#0066E0]/15">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0066E0] shrink-0" />
-            <span>INTERACTIVE BRAND EXPOSURE PREVIEW</span>
-          </div>
+          <p className="eyebrow mb-4">INTERACTIVE BRAND EXPOSURE PREVIEW</p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#0D2B6B] tracking-tight leading-tight">
             Simulasi Penempatan Logo Mitra
           </h2>
@@ -416,7 +413,7 @@ export default function SponsorLogoSimulator() {
                           MAIN ACCESS PORTAL
                         </span>
                         <span className="text-[9px] text-slate-400">
-                          Alur Masuk 300+ Praktisi &amp; Pimpinan IT
+                          Alur Masuk 200+ Praktisi &amp; Pimpinan IT
                         </span>
                       </div>
 
@@ -691,7 +688,7 @@ export default function SponsorLogoSimulator() {
                         {/* Back Note */}
                         <div className="pt-2 border-t border-[#E6E9F2] text-center">
                           <span className="text-[8px] text-itcg-navy/70 font-mono block">
-                            Diberikan kepada seluruh 300+ peserta &amp; pimpinan IT
+                            Diberikan kepada seluruh 200+ peserta &amp; pimpinan IT
                           </span>
                         </div>
                       </div>
@@ -778,13 +775,13 @@ export default function SponsorLogoSimulator() {
               </div>
               <p className="text-itcg-navy/75 leading-relaxed text-[11.5px]">
                 {activeMedia === 'videotron' &&
-                  'Logo mitra tampil dominan pada layar LED utama 16x6m di sepanjang sesi keynote, panel diskusi, dan seremoni pembukaan di hadapan 300+ pimpinan dan praktisi IT.'}
+                  'Logo mitra tampil dominan pada layar LED utama 16x6m di sepanjang sesi keynote, panel diskusi, dan seremoni pembukaan di hadapan 200+ pimpinan dan praktisi IT.'}
                 {activeMedia === 'gate' &&
                   'Menjadi titik sambutan visual pertama bagi seluruh peserta, pembicara, dan tamu VIP saat memasuki area utama ballroom konferensi.'}
                 {activeMedia === 'backdrop' &&
                   'Tampil pada area registrasi dan dinding foto resmi yang menjadi latar dokumentasi serta publikasi media sosial peserta selama acara berlangsung.'}
                 {activeMedia === 'idcard' &&
-                  'Logo mitra dicetak pada sisi belakang kartu identitas PVC (90mm x 125mm) yang dikenakan wajib oleh seluruh 300+ peserta, pembicara, dan panitia selama 2 hari penuh acara.'}
+                  'Logo mitra dicetak pada sisi belakang kartu identitas PVC (90mm x 125mm) yang dikenakan wajib oleh seluruh 200+ peserta, pembicara, dan panitia selama 2 hari penuh acara.'}
               </p>
             </div>
 

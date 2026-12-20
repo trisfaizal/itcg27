@@ -6,7 +6,7 @@ echo "  KOMITKABE 6th IT Community Gathering 2027 (ITCG 2027)   "
 echo "=========================================================="
 
 # Ensure upload directory exists with write permissions
-mkdir -p /app/public/uploads/sponsors /app/public/uploads/booths
+mkdir -p /app/public/uploads/sponsors /app/public/uploads/booths /app/public/uploads/speakers
 chmod -R 777 /app/public/uploads || true
 
 # If DATABASE_URL points to localhost/127.0.0.1 within the container network, translate it to db:3306
