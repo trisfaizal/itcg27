@@ -37,9 +37,9 @@ export function verifyAdminPassword(password: string): boolean {
   }
 }
 
-export function isUserAuthenticated(): boolean {
+export async function isUserAuthenticated(): Promise<boolean> {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const session = cookieStore.get(COOKIE_NAME)?.value;
     if (!session) return false;
     return session === getExpectedToken();
