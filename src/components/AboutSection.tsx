@@ -44,7 +44,7 @@ export default function AboutSection() {
         </div>
 
         <Reveal className="relative lg:col-span-5">
-          <div className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl bg-itcg-red" aria-hidden="true" />
+          <div className="absolute -bottom-2 -right-2 h-full w-full rounded-2xl bg-itcg-red" aria-hidden="true" />
           <div className="absolute -left-4 -top-4 h-1/2 w-1/2 rounded-2xl bg-itcg-blue" aria-hidden="true" />
           <img
             src="/images/event/itcg-about-community-group-portrait.webp"
