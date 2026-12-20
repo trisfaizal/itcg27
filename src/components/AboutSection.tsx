@@ -52,7 +52,7 @@ export default function AboutSection() {
             width={900}
             height={600}
             loading="lazy"
-            className="relative aspect-[4/5] w-full rounded-2xl object-cover object-bottom shadow-card"
+            className="relative top-5 aspect-[4/5] w-full rounded-2xl object-cover object-bottom shadow-card"
           />
         </Reveal>
       </div>
