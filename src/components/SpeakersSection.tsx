@@ -6,7 +6,7 @@ import SpeakerPortrait from '@/components/SpeakerPortrait';
 import { formatCategoryLabel } from '@/lib/schedule';
 import type { ScheduleSessionItem } from '@/lib/data';
 
-const SPEAKER_CATEGORIES = ['KEYNOTE_SPEECH', 'PLATINUM_KEYNOTE', 'EXECUTIVE_PANEL', 'PANEL_DISCUSSION', 'CLOSING', 'CLOSING_CEREMONY'];
+const SPEAKER_CATEGORIES = ['KEYNOTE_SPEECH', 'PLATINUM_KEYNOTE', 'EXECUTIVE_PANEL', 'PANEL_DISCUSSION', 'CLOSING', 'CLOSING_CEREMONY', 'OPENING_REMARKS', 'CLOSING_REMARKS'];
 // Database values may use spaces or underscores (e.g. "KEYNOTE SPEECH")
 const normalizeCategory = (c?: string | null) => (c || '').trim().toUpperCase().replace(/[\s_]+/g, '_');
 const isPlaceholder = (n?: string | null) => !n || /to be announced|tba/i.test(n);

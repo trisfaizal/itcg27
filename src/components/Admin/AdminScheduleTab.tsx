@@ -778,9 +778,11 @@ export default function AdminScheduleTab() {
                   <option value="KEYNOTE SPEECH">KEYNOTE SPEECH</option>
                   <option value="PANEL DISCUSSION">PANEL DISCUSSION / EXECUTIVE PANEL</option>
                     <option value="OPENING">OPENING CEREMONY</option>
+                    <option value="OPENING REMARKS">OPENING REMARKS</option>
                     <option value="NETWORKING">NETWORKING &amp; ISOMA</option>
                     <option value="EXHIBITION">EXHIBITION &amp; BOOTH TOUR</option>
                     <option value="CLOSING">CLOSING CEREMONY</option>
+                    <option value="CLOSING REMARKS">CLOSING REMARKS</option>
                 </select>
               </div>
               {/* Row 2: Title */}
@@ -1038,9 +1040,11 @@ export default function AdminScheduleTab() {
                     <option value="KEYNOTE SPEECH">KEYNOTE SPEECH</option>
                     <option value="PANEL DISCUSSION">PANEL DISCUSSION / EXECUTIVE PANEL</option>
                     <option value="OPENING">OPENING CEREMONY</option>
+                    <option value="OPENING REMARKS">OPENING REMARKS</option>
                     <option value="NETWORKING">NETWORKING &amp; ISOMA</option>
                     <option value="EXHIBITION">EXHIBITION &amp; BOOTH TOUR</option>
                     <option value="CLOSING">CLOSING CEREMONY</option>
+                    <option value="CLOSING REMARKS">CLOSING REMARKS</option>
                   </select>
                 </div>
 

@@ -14,6 +14,9 @@ function getCategoryBadge(rawCategory: string) {
   switch (category) {
     case 'OPENING':
       return { label: 'Opening', color: 'bg-itcg-navy text-white' };
+    case 'OPENING REMARKS':
+    case 'OPENING_REMARKS':
+      return { label: 'Opening Remarks', color: 'bg-itcg-navy text-white' };
     case 'KEYNOTE_SPEECH':
       return { label: 'Keynote Speech', color: 'bg-itcg-red text-white' };
     case 'PLATINUM_KEYNOTE':
@@ -29,6 +32,8 @@ function getCategoryBadge(rawCategory: string) {
       return { label: 'Executive Panel', color: 'bg-itcg-navy-light text-white border border-itcg-blue' };
     case 'CLOSING':
     case 'CLOSING_CEREMONY':
+    case 'CLOSING REMARKS':
+    case 'CLOSING_REMARKS':
       return { label: 'Closing', color: categoryAccent('CLOSING') };
     default:
       return { label: formatCategoryLabel(category), color: NEUTRAL_BADGE };

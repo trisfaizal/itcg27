@@ -26,7 +26,7 @@ export function formatTimeSlot(timeSlot: string): string {
 
 export function isClosingCategory(category: string): boolean {
   const c = (category || '').toUpperCase().replace(/[\s_]+/g, '_');
-  return c === 'CLOSING' || c === 'CLOSING_CEREMONY';
+  return c === 'CLOSING' || c === 'CLOSING_CEREMONY' || c === 'CLOSING_REMARKS';
 }
 
 export function isPlatinumCategory(category: string): boolean {
@@ -64,7 +64,7 @@ export function groupSessions<T extends TimedSession>(sessions: T[]) {
 /** Badge styling shared by public and admin views. */
 export function categoryAccent(category: string): string {
   const c = (category || '').trim().toUpperCase().replace(/[\s_]+/g, '_');
-  if (c === 'CLOSING' || c === 'CLOSING_CEREMONY') return 'bg-rose-600 text-white border border-rose-700';
+  if (c === 'CLOSING' || c === 'CLOSING_CEREMONY' || c === 'CLOSING_REMARKS') return 'bg-rose-600 text-white border border-rose-700';
   if (c === 'EXHIBITION') return 'bg-teal-600 text-white border border-teal-700';
   return '';
 }
@@ -77,7 +77,7 @@ export function formatCategoryLabel(category: string | null | undefined): string
 }
 /** Category codes offered by the admin dropdowns. */
 export const CATEGORY_OPTIONS = [
-  'PLATINUM PARTNER', 'KEYNOTE SPEECH', 'PANEL DISCUSSION', 'OPENING', 'NETWORKING', 'EXHIBITION', 'CLOSING',
+  'PLATINUM PARTNER', 'KEYNOTE SPEECH', 'PANEL DISCUSSION', 'OPENING', 'OPENING REMARKS', 'NETWORKING', 'EXHIBITION', 'CLOSING', 'CLOSING REMARKS',
 ] as const;
 /** Match a stored category to a dropdown option, case-insensitively. Returns '' when none matches. */
 export function matchCategoryOption(category: string | null | undefined): string {
