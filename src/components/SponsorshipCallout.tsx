@@ -8,7 +8,7 @@ import ModularGeometricTiles from '@/components/ModularGeometricTiles';
 export default function SponsorshipCallout() {
   return (
     <section id="sponsorship-opportunity" className="relative py-20 sm:py-28 bg-[#E6E9F2] text-itcg-navy overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="container-page relative z-10">
 
         {/* Main Architectural Card Container (Pure White Canvas) */}
         <div className="relative rounded-3xl bg-white border border-[#E6E9F2] px-6 sm:px-10 lg:px-12 py-12 lg:py-14 shadow-xl overflow-hidden">
@@ -19,12 +19,9 @@ export default function SponsorshipCallout() {
             <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
 
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#E3062E]/10 text-[#E3062E] border border-[#E3062E]/15">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#E3062E] shrink-0" />
-                  <span>Strategic Partnership Opportunity</span>
-                </div>
+                <p className="eyebrow mb-4">Strategic Partnership Opportunity</p>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-itcg-navy tracking-tight leading-tight">
+                <h2 className="section-title">
                   Showcase Your Technology to <br className="hidden sm:inline" />
                   <span className="text-itcg-blue">
                     300+ Industrial IT Leaders

@@ -61,6 +61,7 @@ model ScheduleSession {
   title       String
   description String   @db.Text
   speakerName String?  @default("To Be Announced")
+  speakerPhotoUrl String? @db.VarChar(500) // /uploads/speakers/xxx.webp, null = fallback avatar
   speakerRole String?  @default("Platinum Technology Partner")
   companyName String?
   stage       String?  @default("Panggung Utama (16x6m)")

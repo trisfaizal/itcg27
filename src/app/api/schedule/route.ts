@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { isUserAuthenticated } from '@/lib/auth';
+import { normalizeSpeakerPhotoUrl } from '@/lib/speakerPhoto';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -51,6 +52,7 @@ export async function POST(req: NextRequest) {
       stage,
       location,
       status,
+      speakerPhotoUrl,
     } = body;
 
     const finalTimeSlot = (timeSlot || time || '').trim();
@@ -79,6 +81,7 @@ export async function POST(req: NextRequest) {
         description: description || '',
         speakerName: speakerName || speaker || (finalCategory === 'PLATINUM_KEYNOTE' ? 'To Be Announced' : null),
         speakerRole: speakerRole || role || (finalCategory === 'PLATINUM_KEYNOTE' ? 'Platinum Technology Partner' : null),
+        speakerPhotoUrl: normalizeSpeakerPhotoUrl(speakerPhotoUrl) ?? null,
         companyName: companyName || company || null,
         stage: stage || location || 'Panggung Utama (16x6m)',
         status: status || 'TBA',

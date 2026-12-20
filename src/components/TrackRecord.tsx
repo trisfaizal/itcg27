@@ -63,15 +63,12 @@ const historyMilestones = [
 export default function TrackRecord() {
   return (
     <section className="py-16 sm:py-24 bg-itcg-gray-light/60 border-t border-b border-itcg-gray relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-page">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#0066E0]/10 text-[#0066E0] border border-[#0066E0]/15">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0066E0] shrink-0" />
-            <span>Gathering Milestones Since 2017</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-itcg-navy tracking-tight leading-tight">
+          <p className="eyebrow mb-4">Gathering Milestones Since 2017</p>
+          <h2 className="section-title">
             The Evolution of IT Community Gathering Leading to ITCG 2027
           </h2>
           <p className="text-sm sm:text-base text-itcg-navy/70 mt-2">

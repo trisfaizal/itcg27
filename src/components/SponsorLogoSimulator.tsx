@@ -88,10 +88,7 @@ export default function SponsorLogoSimulator() {
 
         {/* Section Header */}
         <div className="pb-6 border-b border-[#E6E9F2]">
-          <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#0066E0]/10 text-[#0066E0] border border-[#0066E0]/15">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0066E0] shrink-0" />
-            <span>INTERACTIVE BRAND EXPOSURE PREVIEW</span>
-          </div>
+          <p className="eyebrow mb-4">INTERACTIVE BRAND EXPOSURE PREVIEW</p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-[#0D2B6B] tracking-tight leading-tight">
             Simulasi Penempatan Logo Mitra
           </h2>

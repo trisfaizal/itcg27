@@ -129,11 +129,8 @@ export default function SponsorInquiryForm() {
     <div id="partnership-inquiry-card" className="bg-white border border-[#E6E9F2] shadow-xl rounded-2xl p-6 sm:p-10 lg:p-12 relative w-full">
       {/* Header */}
       <div className="pb-6 border-b border-itcg-gray">
-        <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#E3062E]/10 text-[#E3062E] border border-[#E3062E]/15">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E3062E] shrink-0" />
-          <span>Partnership Inquiry &amp; Reservation</span>
-        </div>
-        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-itcg-navy tracking-tight leading-tight">
+        <p className="eyebrow mb-4">Partnership Inquiry &amp; Reservation</p>
+        <h3 className="section-title">
           Contact the ITCG 2027 Partnership Team
         </h3>
         <p className="text-sm sm:text-base text-itcg-navy/70 mt-1.5 leading-relaxed max-w-3xl">

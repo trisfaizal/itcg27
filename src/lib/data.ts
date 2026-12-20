@@ -276,6 +276,7 @@ export interface ScheduleSessionItem {
   description: string;
   speakerName: string | null;
   speakerRole: string | null;
+  speakerPhotoUrl?: string | null;
   companyName: string | null;
   stage: string | null;
   status: string;

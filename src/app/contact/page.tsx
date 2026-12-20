@@ -26,12 +26,9 @@ export default function ContactPage() {
           <div className="absolute top-0 right-0 w-80 h-80 bg-blue-50/70 rounded-full blur-3xl pointer-events-none -z-0" />
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-red-50/50 rounded-full blur-3xl pointer-events-none -z-0" />
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="container-page relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#0066E0]/10 text-[#0066E0] border border-[#0066E0]/15">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0066E0] shrink-0" />
-                <span>SECRETARIAT &amp; GENERAL INQUIRIES</span>
-              </div>
+              <p className="eyebrow mb-4">SECRETARIAT &amp; GENERAL INQUIRIES</p>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-[#0D2B6B] tracking-tight leading-tight">
                 Hubungi Panitia ITCG 2027
               </h1>
@@ -44,7 +41,7 @@ export default function ContactPage() {
 
         {/* 3. Main 2-Column Section: Info & Form */}
         <section className="py-12 sm:py-16 bg-[#F5F7FA]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container-page">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Column: Secretariat Information & Special Routes */}
               <div className="lg:col-span-5">

@@ -68,15 +68,12 @@ export default function CommunityPillars() {
   return (
     <section id="about" className="py-20 sm:py-24 bg-white relative scroll-mt-16">
       <span id="tentang" className="sr-only" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-page">
         
         {/* Section Header */}
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#0066E0]/10 text-[#0066E0] border border-[#0066E0]/15">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0066E0] shrink-0" />
-            <span>About KOMITKABE &amp; ITCG Foundation</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-itcg-navy tracking-tight leading-tight">
+          <p className="eyebrow mb-4">About KOMITKABE &amp; ITCG Foundation</p>
+          <h2 className="section-title">
             KOMITKABE: Industrial IT Leadership &amp; Collaboration Since 2006
           </h2>
           <p className="text-base sm:text-lg text-itcg-navy/70 mt-3 leading-relaxed">
@@ -139,10 +136,7 @@ export default function CommunityPillars() {
         {/* 3 Core Drivers Pillar Cards */}
         <div className="mt-20">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#E3062E]/10 text-[#E3062E] border border-[#E3062E]/15">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E3062E] shrink-0" />
-              <span>3 Strategic Themes of ITCG 2027</span>
-            </div>
+            <p className="eyebrow mb-4">3 Strategic Themes of ITCG 2027</p>
             <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-itcg-navy leading-tight">
               Core Drivers of Smart Industrial Transformation
             </h3>

@@ -1058,3 +1058,42 @@ h1, h2, h3, h4, h5, h6, .font-heading {
     display: none !important;
   }
 }
+
+/* =====================================================================
+   ITCG 2027 Design System (component layer)
+   Tokens live in tailwind.config.ts. Classes below compose them.
+   ===================================================================== */
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10; }
+  .section { @apply relative py-20 sm:py-28 scroll-mt-16; }
+  .section-dark { @apply bg-itcg-navy text-white; }
+  .section-tint { @apply bg-itcg-gray-light; }
+
+  .eyebrow { @apply inline-flex items-center gap-3 font-heading text-xs font-extrabold uppercase tracking-[0.22em] text-itcg-blue; }
+  .eyebrow::before { content: ''; @apply block h-px w-8 bg-itcg-red; }
+  .eyebrow-light { @apply text-white/80; }
+  .section-title { @apply font-heading text-display-md font-black text-itcg-navy; }
+  .section-title-light { @apply text-white; }
+  .section-lead { @apply mt-5 max-w-prose text-base leading-relaxed text-itcg-navy/70 sm:text-lg; }
+  .section-lead-light { @apply text-white/75; }
+
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-6 py-3 font-heading text-sm font-extrabold tracking-wide transition-all duration-300 ease-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2; }
+  .btn-primary { @apply bg-itcg-red text-white shadow-[0_10px_24px_-10px_rgba(227,6,46,0.65)] hover:-translate-y-0.5 hover:bg-itcg-red-hover focus-visible:ring-itcg-red; }
+  .btn-blue { @apply bg-itcg-blue text-white hover:-translate-y-0.5 hover:bg-itcg-blue-hover focus-visible:ring-itcg-blue; }
+  .btn-outline { @apply border-2 border-itcg-navy text-itcg-navy hover:bg-itcg-navy hover:text-white focus-visible:ring-itcg-navy; }
+  .btn-outline-light { @apply border-2 border-white/70 text-white hover:border-white hover:bg-white hover:text-itcg-navy focus-visible:ring-white focus-visible:ring-offset-itcg-navy; }
+
+  .card { @apply rounded-2xl border border-itcg-gray bg-white shadow-card transition-all duration-500 ease-smooth; }
+  .card-hover { @apply hover:-translate-y-1 hover:shadow-card-hover; }
+  .card-dark { @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm transition-all duration-500 ease-smooth; }
+
+  /* Scroll reveal (toggled by <Reveal />) */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1); transition-delay: var(--reveal-delay, 0ms); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-slow-zoom, .animate-fade-up, .animate-scroll-cue { animation: none !important; }
+  html { scroll-behavior: auto; }
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import SpeakerPhotoField, { uploadSpeakerPhoto } from './SpeakerPhotoField';
 import { formatTimeSlot, categoryAccent, formatCategoryLabel, matchCategoryOption, NEUTRAL_BADGE, MISSING_BADGE } from '@/lib/schedule';
 import {
   Calendar,
@@ -32,6 +33,7 @@ interface ScheduleSession {
   description: string;
   speakerName: string | null;
   speakerRole: string | null;
+  speakerPhotoUrl?: string | null;
   companyName: string | null;
   stage: string | null;
   status: string;
@@ -57,6 +59,10 @@ export default function AdminScheduleTab() {
     message: string;
   } | null>(null);
 
+  // Speaker photo state (edit + add)
+  const [editPhotoFile, setEditPhotoFile] = useState<File | null>(null);
+  const [editPhotoRemoved, setEditPhotoRemoved] = useState(false);
+  const [newPhotoFile, setNewPhotoFile] = useState<File | null>(null);
   // Edit Form Fields
   const [formData, setFormData] = useState({
     title: '',
@@ -148,6 +154,8 @@ export default function AdminScheduleTab() {
       status: session.status || 'TBA',
       stage: session.stage || '',
     });
+    setEditPhotoFile(null);
+    setEditPhotoRemoved(false);
     setIsModalOpen(true);
   };
 
@@ -178,6 +186,7 @@ export default function AdminScheduleTab() {
       speakerRole: '',
       stage: 'Panggung Utama (16x6m)',
     });
+    setNewPhotoFile(null);
     setIsAddModalOpen(true);
   };
 
@@ -255,6 +264,7 @@ export default function AdminScheduleTab() {
 
     setSubmitting(true);
     try {
+      const photoUrl = newPhotoFile ? await uploadSpeakerPhoto(newPhotoFile) : '';
       const res = await fetch('/api/schedule', {
         method: 'POST',
         headers: {
@@ -262,6 +272,7 @@ export default function AdminScheduleTab() {
         },
         body: JSON.stringify({
           ...newSessionData,
+          speakerPhotoUrl: photoUrl,
           speakerName: newSessionData.speakerName.trim() || (newSessionData.isPlatinum ? 'To Be Announced' : '-'),
           speakerRole: newSessionData.speakerRole.trim() || (newSessionData.isPlatinum ? 'Platinum Technology Partner' : '-'),
         }),
@@ -304,12 +315,15 @@ export default function AdminScheduleTab() {
 
     setSubmitting(true);
     try {
+      let photoUrl: string | undefined;
+      if (editPhotoFile) photoUrl = await uploadSpeakerPhoto(editPhotoFile);
+      else if (editPhotoRemoved) photoUrl = '';
       const res = await fetch(`/api/schedule/${editingSession.id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(photoUrl === undefined ? formData : { ...formData, speakerPhotoUrl: photoUrl }),
       });
 
       if (!res.ok) {
@@ -637,7 +651,12 @@ export default function AdminScheduleTab() {
                       )}
 
                       <div className="flex items-center space-x-1.5">
-                        <User className="w-3.5 h-3.5 text-itcg-navy/50" />
+                        {item.speakerPhotoUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={item.speakerPhotoUrl} alt="" className="h-6 w-6 rounded-full object-cover object-top" />
+                        ) : (
+                          <User className="w-3.5 h-3.5 text-itcg-navy/50" />
+                        )}
                         <span className="font-semibold text-itcg-navy">
                           {item.speakerName || 'To Be Announced'}
                         </span>
@@ -872,6 +891,15 @@ export default function AdminScheduleTab() {
                 </div>
               </div>
 
+              <SpeakerPhotoField
+                savedUrl={editingSession?.speakerPhotoUrl}
+                file={editPhotoFile}
+                onFileChange={setEditPhotoFile}
+                removed={editPhotoRemoved}
+                onRemovedChange={setEditPhotoRemoved}
+                speakerName={formData.speakerName}
+                disabled={submitting}
+              />
               {/* Modal Action Buttons with Delete Option */}
               <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
                 <button
@@ -1164,6 +1192,14 @@ export default function AdminScheduleTab() {
                 </div>
               </div>
 
+              <SpeakerPhotoField
+                file={newPhotoFile}
+                onFileChange={setNewPhotoFile}
+                removed={false}
+                onRemovedChange={() => {}}
+                speakerName={newSessionData.speakerName}
+                disabled={submitting}
+              />
               {/* Modal Action Buttons */}
               <div className="pt-4 border-t border-slate-200 flex items-center justify-end space-x-3">
                 <button

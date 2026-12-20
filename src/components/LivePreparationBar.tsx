@@ -71,7 +71,7 @@ export default function LivePreparationBar({ updates }: LivePreparationBarProps)
       onMouseLeave={() => setIsPaused(false)}
       className="bg-itcg-navy text-white border-t border-white/15 relative z-20 select-none transition-colors duration-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+      <div className="container-page py-2.5 sm:py-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
           
           {/* Left: Indicator & Headline */}

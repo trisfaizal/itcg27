@@ -19,10 +19,7 @@ export default function ContactInfoCards() {
     <div className="space-y-6">
       {/* 1. Official Secretariat Contacts Card */}
       <div className="rounded-2xl bg-white border border-[#E6E9F2] p-6 sm:p-8 shadow-xs">
-        <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#0066E0]/10 text-[#0066E0] border border-[#0066E0]/15">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0066E0] shrink-0" />
-          <span>Informasi Sekretariat Resmi</span>
-        </div>
+        <p className="eyebrow mb-4">Informasi Sekretariat Resmi</p>
         <h3 className="text-xl sm:text-2xl font-heading font-black text-[#0D2B6B] tracking-tight leading-tight">
           Sekretariat KOMITKABE
         </h3>
@@ -166,10 +163,7 @@ export default function ContactInfoCards() {
 
       {/* 2. Kartu Arahkan Jalur Khusus (Sponsorship & Exhibition) */}
       <div className="rounded-2xl bg-[#F5F7FA] border border-[#E6E9F2] p-6 shadow-xs space-y-3">
-        <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#E3062E]/10 text-[#E3062E] border border-[#E3062E]/15">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E3062E] shrink-0" />
-          <span>Pengajuan Sponsorship &amp; Exhibition</span>
-        </div>
+        <p className="eyebrow mb-4">Pengajuan Sponsorship &amp; Exhibition</p>
         <h4 className="text-base sm:text-lg font-heading font-black text-[#0D2B6B] leading-tight">
           Ingin Bermitra sebagai Sponsor Teknologi?
         </h4>

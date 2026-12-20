@@ -70,16 +70,13 @@ export default function InteractiveRundown({ initialSessions }: InteractiveRundo
   return (
     <section id="schedule" className="py-20 sm:py-24 bg-white relative border-t border-itcg-gray scroll-mt-16">
       <span id="agenda" className="sr-only" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-page">
         
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#0066E0]/10 text-[#0066E0] border border-[#0066E0]/15">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0066E0] shrink-0" />
-              <span>Event Schedule</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-itcg-navy tracking-tight leading-tight">
+            <p className="eyebrow mb-4">Event Schedule</p>
+            <h2 className="section-title">
               Conference Schedule &amp; Technical Program
             </h2>
             <p className="text-sm sm:text-base text-itcg-navy/70 mt-2 max-w-2xl">

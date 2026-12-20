@@ -66,12 +66,9 @@ export default async function SponsorsPage() {
         
         {/* Hero Section of Sponsorship Page */}
         <section className="bg-itcg-navy text-white pt-24 sm:pt-28 pb-16 sm:pb-20 border-b border-itcg-gray relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="container-page relative z-10">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-white/10 text-white border border-white/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0066E0] shrink-0" />
-                <span>Strategic Partnership Program ITCG 2027</span>
-              </div>
+              <p className="eyebrow mb-4">Strategic Partnership Program ITCG 2027</p>
               <h1 className="text-3xl sm:text-5xl font-heading font-extrabold text-white tracking-tight leading-tight">
                 Partnership Opportunities &amp; Industrial Technology Exhibition
               </h1>
@@ -84,12 +81,9 @@ export default async function SponsorsPage() {
 
         {/* 2. Confirmed Sponsors & Slot Availability */}
         <section className="py-16 sm:py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container-page">
             <div className="max-w-3xl mb-12">
-              <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#0066E0]/10 text-[#0066E0] border border-[#0066E0]/15">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0066E0] shrink-0" />
-                <span>Live Partnership Status</span>
-              </div>
+              <p className="eyebrow mb-4">Live Partnership Status</p>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-itcg-navy tracking-tight leading-tight">
                 Confirmed Sponsors &amp; Available Slots
               </h2>
@@ -127,12 +121,9 @@ export default async function SponsorsPage() {
 
         {/* 3. 5 Nilai Kemitraan Utama Bagi Sponsor */}
         <section className="py-16 sm:py-20 bg-itcg-gray-light border-y border-itcg-gray">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container-page">
             <div className="text-center max-w-3xl mx-auto mb-14">
-              <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#E3062E]/10 text-[#E3062E] border border-[#E3062E]/15">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E3062E] shrink-0" />
-                <span>Benefits &amp; Return on Engagement</span>
-              </div>
+              <p className="eyebrow mb-4">Benefits &amp; Return on Engagement</p>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-itcg-navy tracking-tight leading-tight">
                 5 Core Values of Becoming an ITCG 2027 Sponsor Partner
               </h2>
@@ -192,12 +183,9 @@ export default async function SponsorsPage() {
 
         {/* 4. Gambaran Tingkat Kemitraan & Ketentuan Penting */}
         <section className="py-16 sm:py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container-page">
             <div className="max-w-3xl mb-12">
-              <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-3.5 bg-[#0D2B6B]/8 text-[#0D2B6B] border border-[#0D2B6B]/12">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0D2B6B] shrink-0" />
-                <span>Official Packages &amp; Terms</span>
-              </div>
+              <p className="eyebrow mb-4">Official Packages &amp; Terms</p>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-itcg-navy tracking-tight leading-tight">
                 Partnership Facilities Overview &amp; Payment Terms
               </h2>
@@ -453,14 +441,14 @@ export default async function SponsorsPage() {
 
         {/* 4.5. Sponsor Logo Placement Simulator (Interactive Brand Exposure Preview) */}
         <section className="py-16 sm:py-20 bg-white border-t border-itcg-gray scroll-mt-10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container-page">
             <SponsorLogoSimulator />
           </div>
         </section>
 
         {/* 5. Form Diskusi & Pengajuan Kemitraan Langsung (Email & WhatsApp) */}
         <section id="partnership-inquiry" className="py-16 sm:py-20 bg-itcg-gray-light border-t border-itcg-gray scroll-mt-10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container-page">
             <SponsorInquiryForm />
           </div>
         </section>
