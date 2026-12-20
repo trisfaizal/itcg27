@@ -5,7 +5,7 @@ import SectionHeading from '@/components/ui/SectionHeading';
 const facts = [
   { k: '2006', v: 'KOMITKABE berdiri sebagai forum bagi manajer dan engineer IT kawasan industri' },
   { k: '2017', v: 'ITCG pertama digelar, kini memasuki edisi keenam' },
-  { k: '3 regions', v: 'Kawasan industri Karawang, Bekasi, dan Purwakarta' },
+  { k: '20+', v: 'Kawasan Industri. Menjangkau ekosistem industri di Bekasi, Cibitung, Cikarang, Karawang, dan Purwakarta.' },
 ];
 
 export default function AboutSection() {
